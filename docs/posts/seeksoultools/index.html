@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -14,10 +14,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,18 +75,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -140,6 +144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -169,13 +174,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -269,6 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -283,15 +295,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -318,8 +329,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -362,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -386,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -419,28 +431,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ├── demo_r2_qual_stat.csv
 └── demo_summary.txt</code></pre>
 <p><code>simpleqc</code> 的 read 结构用「Read Structure」描述（<a href="https://github.com/fulcrumgenomics/fgbio/wiki/Read-Structures">fgbio 规范</a>），比如 <code>17C12M+T</code> 表示 17 个碱基的 Cell barcode（C）、12 个碱基的 UMI（M）、然后是模板（T）。上层用更可读的 <code>bc:0:16,um:17:28</code>，再由 <code>readFormat2rs</code> 函数翻译：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a><span class="kw">def</span> readFormat2rs(readFormat:<span class="bu">str</span>):</span>
-<span id="cb2-2"><a href="#cb2-2"></a>    <span class="co"># "bc:0:15,um:16:25" -&gt; "17C25M+T"</span></span>
-<span id="cb2-3"><a href="#cb2-3"></a>    rs <span class="op">=</span> <span class="st">""</span></span>
-<span id="cb2-4"><a href="#cb2-4"></a>    tmp <span class="op">=</span> <span class="bu">sorted</span>(</span>
-<span id="cb2-5"><a href="#cb2-5"></a>        [p.split(<span class="st">":"</span>) <span class="cf">for</span> p <span class="kw">in</span> readFormat.split(<span class="st">","</span>)],</span>
-<span id="cb2-6"><a href="#cb2-6"></a>        key<span class="op">=</span><span class="kw">lambda</span> x: <span class="bu">int</span>(x[<span class="dv">1</span>])</span>
-<span id="cb2-7"><a href="#cb2-7"></a>    )</span>
-<span id="cb2-8"><a href="#cb2-8"></a>    <span class="cf">for</span> (p, start, end) <span class="kw">in</span> tmp:</span>
-<span id="cb2-9"><a href="#cb2-9"></a>        start <span class="op">=</span> <span class="bu">int</span>(start)<span class="op">;</span> end <span class="op">=</span> <span class="bu">int</span>(end)</span>
-<span id="cb2-10"><a href="#cb2-10"></a>        <span class="cf">if</span> p <span class="op">==</span> <span class="st">"bc"</span>:</span>
-<span id="cb2-11"><a href="#cb2-11"></a>            rs <span class="op">+=</span> <span class="ss">f"</span><span class="sc">{</span>end<span class="op">-</span>start<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">C"</span></span>
-<span id="cb2-12"><a href="#cb2-12"></a>        <span class="cf">elif</span> p <span class="op">==</span> <span class="st">"um"</span>:</span>
-<span id="cb2-13"><a href="#cb2-13"></a>            rs <span class="op">+=</span> <span class="ss">f"</span><span class="sc">{</span>end<span class="op">-</span>start<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">M"</span></span>
-<span id="cb2-14"><a href="#cb2-14"></a>    rs <span class="op">+=</span> <span class="st">"+T"</span></span>
-<span id="cb2-15"><a href="#cb2-15"></a>    <span class="cf">return</span> rs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="kw">def</span> readFormat2rs(readFormat:<span class="bu">str</span>):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>    <span class="co"># "bc:0:15,um:16:25" -&gt; "17C25M+T"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>    rs <span class="op">=</span> <span class="st">""</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>    tmp <span class="op">=</span> <span class="bu">sorted</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>        [p.split(<span class="st">":"</span>) <span class="cf">for</span> p <span class="kw">in</span> readFormat.split(<span class="st">","</span>)],</span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>        key<span class="op">=</span><span class="kw">lambda</span> x: <span class="bu">int</span>(x[<span class="dv">1</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>    )</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>    <span class="cf">for</span> (p, start, end) <span class="kw">in</span> tmp:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>        start <span class="op">=</span> <span class="bu">int</span>(start)<span class="op">;</span> end <span class="op">=</span> <span class="bu">int</span>(end)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>        <span class="cf">if</span> p <span class="op">==</span> <span class="st">"bc"</span>:</span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>            rs <span class="op">+=</span> <span class="ss">f"</span><span class="sc">{</span>end<span class="op">-</span>start<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">C"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>        <span class="cf">elif</span> p <span class="op">==</span> <span class="st">"um"</span>:</span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>            rs <span class="op">+=</span> <span class="ss">f"</span><span class="sc">{</span>end<span class="op">-</span>start<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">M"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a>    rs <span class="op">+=</span> <span class="st">"+T"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a>    <span class="cf">return</span> rs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>按 start 排序是为了保证 bc 永远在 um 前面——即便用户写反了。</p>
 </section>
 <section id="step2比对与基因计数" class="level3" data-number="1.2">
 <h3 data-number="1.2" class="anchored" data-anchor-id="step2比对与基因计数"><span class="header-section-number">1.2</span> step2：比对与基因计数</h3>
 <p><code>align</code> 函数串起 STAR → 排序 → qualimap → featureCounts → 按名字排序，每一步都可由 <code>steps</code> 参数跳过：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a><span class="cf">if</span> (<span class="st">"steps"</span> <span class="kw">not</span> <span class="kw">in</span> kwargs) <span class="kw">or</span> (<span class="kw">not</span> kwargs[<span class="st">"steps"</span>]):</span>
-<span id="cb3-2"><a href="#cb3-2"></a>    kwargs[<span class="st">"steps"</span>] <span class="op">=</span> [<span class="st">"STAR"</span>, <span class="st">"SortByPos"</span>, <span class="st">"qualimap"</span>, <span class="st">"FeatureCounts"</span>, <span class="st">"SortByName"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="cf">if</span> (<span class="st">"steps"</span> <span class="kw">not</span> <span class="kw">in</span> kwargs) <span class="kw">or</span> (<span class="kw">not</span> kwargs[<span class="st">"steps"</span>]):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>    kwargs[<span class="st">"steps"</span>] <span class="op">=</span> [<span class="st">"STAR"</span>, <span class="st">"SortByPos"</span>, <span class="st">"qualimap"</span>, <span class="st">"FeatureCounts"</span>, <span class="st">"SortByName"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>整个 step2 的关键不是「怎么比对」，而是<strong>怎么从几个工具的输出里凑出 10x 风格的 QC 指标</strong>。<code>mapping_summary</code> 把 STAR 的 <code>Log.final.out</code> 和 qualimap 的 <code>rnaseq_qc_results.txt</code> 拆开读，重新算了一套：</p>
 <table class="caption-top table">
 <colgroup>
@@ -498,8 +510,8 @@ Note
 <section id="按-barcode-gene-分桶-umi-校正" class="level4" data-number="1.3.1">
 <h4 data-number="1.3.1" class="anchored" data-anchor-id="按-barcode-gene-分桶-umi-校正"><span class="header-section-number">1.3.1</span> 按 (barcode, gene) 分桶 + UMI 校正</h4>
 <p><code>bam2table</code> 外层按 barcode 分组，内层对每个 barcode 再按 read name（<code>barcode_umi</code>）二次分组：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a><span class="cf">for</span> barcode, g <span class="kw">in</span> groupby(sam_file, key<span class="op">=</span><span class="kw">lambda</span> x: x.qname.split(<span class="st">"_"</span>, <span class="dv">1</span>)[<span class="dv">0</span>]):</span>
-<span id="cb4-2"><a href="#cb4-2"></a>    counts_dict, geneid_umi_dict <span class="op">=</span> umi_count(g, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="cf">for</span> barcode, g <span class="kw">in</span> groupby(sam_file, key<span class="op">=</span><span class="kw">lambda</span> x: x.qname.split(<span class="st">"_"</span>, <span class="dv">1</span>)[<span class="dv">0</span>]):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>    counts_dict, geneid_umi_dict <span class="op">=</span> umi_count(g, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>umi_count</code> 里每个 read 拿 featureCounts 打的 <code>XT</code> tag（基因 id），落到 <code>(gene_id, umi)</code> 桶里。这里有个多比对处理：一个 read 的 <code>XT</code> 可能是逗号分隔的多个基因（<code>XT:Z:A,B</code>），要调 <code>multiple_alignment</code> 用 IntervalTree 判断它到底真落哪个基因——只匹配到一个才采纳，否则丢弃。</p>
 <p>UMI 校正用的 <code>UMIClusterer</code>，看实现就是 umi_tools 那套「adjacency + 连通图」聚类：汉明距离 ≤ 1 的 UMI 连边，每个连通分量里 count 最高的留下、其余并过去。<code>umi_correct_method</code> 支持三种（<code>cluster</code>/<code>adjacency</code>/<code>directional</code>），默认 <code>adjacency</code>。</p>
 <p>校正完每个 <code>(barcode, gene)</code> 就是确定的 UMI 数，写到 <code>counts.xls</code>（<code>cellID / geneID / UMINum / ReadsNum</code>），这文件直接能转 raw matrix。</p>
@@ -507,7 +519,7 @@ Note
 <section id="从-counts.xls-到稀疏矩阵" class="level4" data-number="1.3.2">
 <h4 data-number="1.3.2" class="anchored" data-anchor-id="从-counts.xls-到稀疏矩阵"><span class="header-section-number">1.3.2</span> 从 counts.xls 到稀疏矩阵</h4>
 <p><code>write_raw_matrix</code> 按 barcode 分块读 <code>counts.xls</code>，攒成 COO 三元组再压成稀疏矩阵：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1"></a>mat <span class="op">=</span> coo_matrix((data, (row, col)), shape<span class="op">=</span>(name_df.shape[<span class="dv">0</span>], n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>mat <span class="op">=</span> coo_matrix((data, (row, col)), shape<span class="op">=</span>(name_df.shape[<span class="dv">0</span>], n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>输出 10x 三件套：<code>matrix.mtx.gz</code>、<code>features.tsv.gz</code>、<code>barcodes.tsv.gz</code>。</p>
 </section>
 <section id="cell-callingemptydrops-的实现" class="level4" data-number="1.3.3">
@@ -555,13 +567,13 @@ Note
 <h3 data-number="2.2" class="anchored" data-anchor-id="enrichment_qcreads-mapped-to-any-vdj-gene"><span class="header-section-number">2.2</span> enrichment_qc：Reads Mapped to Any V(D)J Gene</h3>
 <p>这步回答”数据里到底有没有 V(D)J”。做法是：对 <code>bcrtcr.fa</code>（所有 BCR/TCR 的 V/D/J/C 序列）建 STAR 索引，把 R2 比上去，数每条链的 read 数。</p>
 <p><code>count_chain</code> 有个细节值得说：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1"></a><span class="cf">with</span> pysam.AlignmentFile(bam) <span class="im">as</span> bamfh:</span>
-<span id="cb7-2"><a href="#cb7-2"></a>    <span class="cf">for</span> r <span class="kw">in</span> bamfh:</span>
-<span id="cb7-3"><a href="#cb7-3"></a>        chain <span class="op">=</span> r.reference_name[:<span class="dv">3</span>]   <span class="co"># "TRBV1" -&gt; "TRB"</span></span>
-<span id="cb7-4"><a href="#cb7-4"></a>        <span class="cf">if</span> r.get_tag(<span class="st">"NH"</span>)<span class="op">==</span><span class="dv">1</span>:         <span class="co"># 唯一比对</span></span>
-<span id="cb7-5"><a href="#cb7-5"></a>            d[chain] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb7-6"><a href="#cb7-6"></a>        <span class="cf">else</span>:</span>
-<span id="cb7-7"><a href="#cb7-7"></a>            tmp[r.qname][chain] <span class="op">+=</span> <span class="dv">1</span>   <span class="co"># 多比对先攒着</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="cf">with</span> pysam.AlignmentFile(bam) <span class="im">as</span> bamfh:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>    <span class="cf">for</span> r <span class="kw">in</span> bamfh:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>        chain <span class="op">=</span> r.reference_name[:<span class="dv">3</span>]   <span class="co"># "TRBV1" -&gt; "TRB"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>        <span class="cf">if</span> r.get_tag(<span class="st">"NH"</span>)<span class="op">==</span><span class="dv">1</span>:         <span class="co"># 唯一比对</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>            d[chain] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>        <span class="cf">else</span>:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>            tmp[r.qname][chain] <span class="op">+=</span> <span class="dv">1</span>   <span class="co"># 多比对先攒着</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>NH tag = 1 表示唯一比对，直接计。多比对的 read（比如同时软比对到 TRBV 和 TRBJ）按 read name 攒到 dict，最后仲裁：只比对到一个链就计入；比对到多个链就比 count，count 相同判 unknown。这样避免一条 read 被多个链重复计。</p>
 <p><code>summary_enrichment_qc</code> 算链比例时按 chain 类型筛：</p>
 <ul>
@@ -580,16 +592,16 @@ Note
 <p>trust4 原版对 VDJ UMI 校正比较粗，seeksoultools 自己加了一步 <code>filter_umis</code>。两阶段：</p>
 <p><strong>1. 按阅读量过滤</strong></p>
 <p>每个 barcode 内，先算 UMI count 的 N50：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="kw">def</span> calculate_n50(umi_counts: <span class="bu">dict</span>):</span>
-<span id="cb8-2"><a href="#cb8-2"></a>    counts <span class="op">=</span> <span class="bu">sorted</span>(umi_counts.values(), reverse<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb8-3"><a href="#cb8-3"></a>    total_sum <span class="op">=</span> <span class="bu">sum</span>(counts)</span>
-<span id="cb8-4"><a href="#cb8-4"></a>    threshold <span class="op">=</span> total_sum <span class="op">*</span> <span class="fl">0.5</span></span>
-<span id="cb8-5"><a href="#cb8-5"></a>    current_sum <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb8-6"><a href="#cb8-6"></a>    <span class="cf">for</span> count <span class="kw">in</span> counts:</span>
-<span id="cb8-7"><a href="#cb8-7"></a>        current_sum <span class="op">+=</span> count</span>
-<span id="cb8-8"><a href="#cb8-8"></a>        <span class="cf">if</span> current_sum <span class="op">&gt;=</span> threshold:</span>
-<span id="cb8-9"><a href="#cb8-9"></a>            <span class="cf">return</span> count</span>
-<span id="cb8-10"><a href="#cb8-10"></a>    <span class="cf">return</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="kw">def</span> calculate_n50(umi_counts: <span class="bu">dict</span>):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>    counts <span class="op">=</span> <span class="bu">sorted</span>(umi_counts.values(), reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>    total_sum <span class="op">=</span> <span class="bu">sum</span>(counts)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>    threshold <span class="op">=</span> total_sum <span class="op">*</span> <span class="fl">0.5</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    current_sum <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>    <span class="cf">for</span> count <span class="kw">in</span> counts:</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>        current_sum <span class="op">+=</span> count</span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>        <span class="cf">if</span> current_sum <span class="op">&gt;=</span> threshold:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>            <span class="cf">return</span> count</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="cf">return</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>N50 是组装/基因组学里的指标：把 UMI 按支持 read 数从高到低排，累计到总量 50% 时的那个 read 数。然后阈值定在 <code>0.1 * N50</code>，count 低于它的 UMI 丢掉。</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -625,7 +637,7 @@ Warning
 </div>
 <div class="callout-body-container callout-body">
 <p><code>trust4_wrapper</code> 里组装那步硬编码了 <code>-t 8</code>，跟上层传进来的 <code>threads</code> 脱节：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1"></a>cmd1 <span class="op">=</span> (<span class="ss">f"trust4  -t 8 -f </span><span class="sc">{</span>fa<span class="sc">}</span><span class="ss"> -o </span><span class="sc">{</span>wd<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>samplename<span class="sc">}</span><span class="ss"> ..."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>cmd1 <span class="op">=</span> (<span class="ss">f"trust4  -t 8 -f </span><span class="sc">{</span>fa<span class="sc">}</span><span class="ss"> -o </span><span class="sc">{</span>wd<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>samplename<span class="sc">}</span><span class="ss"> ..."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>源码里也标了注释（参考笔记：“脚本代码固定了 8 个线程，应该修改下”）。如果你跑大批量样本，这里会成为瓶颈，建议改成 <code>-t {threads}</code>。</p>
 </div>
 </div>
@@ -634,17 +646,17 @@ Warning
 <h4 data-number="2.5.1" class="anchored" data-anchor-id="re_assign按-umi-重新分配-contig"><span class="header-section-number">2.5.1</span> re_assign：按 UMI 重新分配 contig</h4>
 <p>这是 seeksoultools 最有自己想法的一步（<code>utils/reassign.py</code>）。trust4 默认按 read 分配 contig，但 VDJ 里真正该数的是 <strong>UMI</strong>——一个 UMI 对应一个原始 mRNA 分子。re_assign 把分配单位从 read 换成 UMI。</p>
 <p>逻辑是：对每个 <code>(barcode, UMI)</code>，统计它下面的 read 落到各 contig 的次数，然后按 ratio 仲裁。<code>process_assign_file</code> 用多进程分块统计：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1"></a><span class="cf">for</span> barcode_umi, contig_counts <span class="kw">in</span> global_barcode_umi_dict.items():</span>
-<span id="cb11-2"><a href="#cb11-2"></a>    sorted_counts <span class="op">=</span> <span class="bu">sorted</span>(contig_counts.items(), key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb11-3"><a href="#cb11-3"></a>    <span class="cf">if</span> <span class="bu">len</span>(sorted_counts) <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb11-4"><a href="#cb11-4"></a>        final_contig_barcodes[sorted_counts[<span class="dv">0</span>][<span class="dv">0</span>]].add(barcode_umi)</span>
-<span id="cb11-5"><a href="#cb11-5"></a>    <span class="cf">else</span>:</span>
-<span id="cb11-6"><a href="#cb11-6"></a>        ratio <span class="op">=</span> sorted_counts[<span class="dv">1</span>][<span class="dv">1</span>] <span class="op">/</span> sorted_counts[<span class="dv">0</span>][<span class="dv">1</span>]</span>
-<span id="cb11-7"><a href="#cb11-7"></a>        <span class="cf">if</span> ratio <span class="op">&lt;</span> <span class="fl">0.15</span>:</span>
-<span id="cb11-8"><a href="#cb11-8"></a>            final_contig_barcodes[sorted_counts[<span class="dv">0</span>][<span class="dv">0</span>]].add(barcode_umi)</span>
-<span id="cb11-9"><a href="#cb11-9"></a>        <span class="cf">else</span>:</span>
-<span id="cb11-10"><a href="#cb11-10"></a>            <span class="cf">for</span> contig, _ <span class="kw">in</span> sorted_counts:</span>
-<span id="cb11-11"><a href="#cb11-11"></a>                final_contig_barcodes[contig].add(barcode_umi)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="cf">for</span> barcode_umi, contig_counts <span class="kw">in</span> global_barcode_umi_dict.items():</span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>    sorted_counts <span class="op">=</span> <span class="bu">sorted</span>(contig_counts.items(), key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>    <span class="cf">if</span> <span class="bu">len</span>(sorted_counts) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>        final_contig_barcodes[sorted_counts[<span class="dv">0</span>][<span class="dv">0</span>]].add(barcode_umi)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>    <span class="cf">else</span>:</span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>        ratio <span class="op">=</span> sorted_counts[<span class="dv">1</span>][<span class="dv">1</span>] <span class="op">/</span> sorted_counts[<span class="dv">0</span>][<span class="dv">1</span>]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a>        <span class="cf">if</span> ratio <span class="op">&lt;</span> <span class="fl">0.15</span>:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>            final_contig_barcodes[sorted_counts[<span class="dv">0</span>][<span class="dv">0</span>]].add(barcode_umi)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>        <span class="cf">else</span>:</span>
+<span id="cb11-10"><a href="#cb11-10" aria-label="10"></a>            <span class="cf">for</span> contig, _ <span class="kw">in</span> sorted_counts:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-label="11"></a>                final_contig_barcodes[contig].add(barcode_umi)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>举例，barcode <code>bc1</code> 的某个 UMI 下有：</p>
 <table class="caption-top table">
 <thead>
@@ -708,15 +720,50 @@ Warning
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -795,7 +842,8 @@ Warning
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -804,8 +852,69 @@ Warning
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -819,6 +928,7 @@ Warning
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -981,44 +1091,54 @@ Warning
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1116,6 +1236,9 @@ Warning
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/rex-terminal/index.html",
       "/posts/autozyme-cli/index.html",
       "/posts/fastq-parallel/index.html",
       "/posts/seeksoultools/index.html",

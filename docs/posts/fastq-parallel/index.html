@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -141,6 +145,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -170,13 +175,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -270,6 +281,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -284,15 +296,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -319,8 +330,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -367,7 +379,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -402,7 +414,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -461,14 +473,14 @@ OutputFiles(proxied=True/False)
 <section id="pipeline-工作机制" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="pipeline-工作机制"><span class="header-section-number">3</span> Pipeline 工作机制</h2>
 <p><code>SingleEndPipeline.process_reads()</code> 的核心循环非常简洁：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a><span class="co"># cutadapt/pipeline.py</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a>modifiers_and_steps <span class="op">=</span> <span class="va">self</span>._modifiers <span class="op">+</span> <span class="va">self</span>._steps</span>
-<span id="cb3-3"><a href="#cb3-3"></a><span class="cf">for</span> read <span class="kw">in</span> reader:</span>
-<span id="cb3-4"><a href="#cb3-4"></a>    info <span class="op">=</span> ModificationInfo(read)</span>
-<span id="cb3-5"><a href="#cb3-5"></a>    <span class="cf">for</span> step <span class="kw">in</span> modifiers_and_steps:</span>
-<span id="cb3-6"><a href="#cb3-6"></a>        read <span class="op">=</span> step(read, info)</span>
-<span id="cb3-7"><a href="#cb3-7"></a>        <span class="cf">if</span> read <span class="kw">is</span> <span class="va">None</span>:       <span class="co"># read 被消费，跳出循环</span></span>
-<span id="cb3-8"><a href="#cb3-8"></a>            <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># cutadapt/pipeline.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>modifiers_and_steps <span class="op">=</span> <span class="va">self</span>._modifiers <span class="op">+</span> <span class="va">self</span>._steps</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="cf">for</span> read <span class="kw">in</span> reader:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>    info <span class="op">=</span> ModificationInfo(read)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>    <span class="cf">for</span> step <span class="kw">in</span> modifiers_and_steps:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>        read <span class="op">=</span> step(read, info)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>        <span class="cf">if</span> read <span class="kw">is</span> <span class="va">None</span>:       <span class="co"># read 被消费，跳出循环</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>            <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>每个 step 接收 read，处理后返回：</p>
 <ul>
 <li><code>SequenceRecord</code> → 传递给下一个 step</li>
@@ -481,47 +493,47 @@ OutputFiles(proxied=True/False)
 <section id="singleendmodifier" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="singleendmodifier"><span class="header-section-number">4.1</span> SingleEndModifier</h3>
 <p>自定义处理逻辑的核心基类：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># cutadapt/modifiers.py</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a><span class="kw">class</span> SingleEndModifier(ABC):</span>
-<span id="cb4-3"><a href="#cb4-3"></a>    <span class="at">@abstractmethod</span></span>
-<span id="cb4-4"><a href="#cb4-4"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read: SequenceRecord, info: ModificationInfo) <span class="op">-&gt;</span> SequenceRecord</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># cutadapt/modifiers.py</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="kw">class</span> SingleEndModifier(ABC):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>    <span class="at">@abstractmethod</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read: SequenceRecord, info: ModificationInfo) <span class="op">-&gt;</span> SequenceRecord</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>实现要点</strong>：接收一条 read，返回处理后的 read。不能返回 <code>None</code>（消费 read 是 Sink 的职责）。</p>
 <p>cutadapt 内置的 modifier 例子：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1"></a><span class="co"># 无条件截取前 N 个碱基</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="kw">class</span> UnconditionalCutter(SingleEndModifier):</span>
-<span id="cb5-3"><a href="#cb5-3"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
-<span id="cb5-4"><a href="#cb5-4"></a>        <span class="cf">return</span> read[<span class="va">self</span>.start:<span class="va">self</span>.stop]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># 无条件截取前 N 个碱基</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="kw">class</span> UnconditionalCutter(SingleEndModifier):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>        <span class="cf">return</span> read[<span class="va">self</span>.start:<span class="va">self</span>.stop]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="singleendsink" class="level3" data-number="4.2">
 <h3 data-number="4.2" class="anchored" data-anchor-id="singleendsink"><span class="header-section-number">4.2</span> SingleEndSink</h3>
 <p>Pipeline 的最终 step，负责写入输出：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a><span class="co"># cutadapt/steps.py</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a><span class="kw">class</span> SingleEndSink(SingleEndStep):</span>
-<span id="cb6-3"><a href="#cb6-3"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
-<span id="cb6-4"><a href="#cb6-4"></a>        <span class="va">self</span>.writer.write(read)    <span class="co"># 写入</span></span>
-<span id="cb6-5"><a href="#cb6-5"></a>        <span class="cf">return</span> <span class="va">None</span>                 <span class="co"># 消费 read</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># cutadapt/steps.py</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="kw">class</span> SingleEndSink(SingleEndStep):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>        <span class="va">self</span>.writer.write(read)    <span class="co"># 写入</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>        <span class="cf">return</span> <span class="va">None</span>                 <span class="co"># 消费 read</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="outputfiles" class="level3" data-number="4.3">
 <h3 data-number="4.3" class="anchored" data-anchor-id="outputfiles"><span class="header-section-number">4.3</span> OutputFiles</h3>
 <p>管理输出文件的写入。关键在于 <code>proxied</code> 参数：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1"></a>outfiles <span class="op">=</span> OutputFiles(</span>
-<span id="cb7-2"><a href="#cb7-2"></a>    proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
-<span id="cb7-3"><a href="#cb7-3"></a>    qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
-<span id="cb7-4"><a href="#cb7-4"></a>    file_opener<span class="op">=</span>file_opener,</span>
-<span id="cb7-5"><a href="#cb7-5"></a>    interleaved<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb7-6"><a href="#cb7-6"></a>)</span>
-<span id="cb7-7"><a href="#cb7-7"></a>writer <span class="op">=</span> outfiles.open_record_writer(output_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>outfiles <span class="op">=</span> OutputFiles(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>    proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>    qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>    file_opener<span class="op">=</span>file_opener,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>    interleaved<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>writer <span class="op">=</span> outfiles.open_record_writer(output_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>当 <code>proxied=True</code>（多进程模式），<code>open_record_writer()</code> 返回 <code>ProxyRecordWriter</code>。它内部用 <code>BytesIO</code> 缓冲写入内容，主进程通过 <code>proxy_files().drain()</code> 回收并写入实际文件。这样 worker 进程不需要直接操作文件句柄。</p>
 </section>
 <section id="make_runner" class="level3" data-number="4.4">
 <h3 data-number="4.4" class="anchored" data-anchor-id="make_runner"><span class="header-section-number">4.4</span> make_runner</h3>
 <p>工厂函数，根据核心数选择串行或并行 runner：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># cutadapt/runners.py</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a><span class="kw">def</span> make_runner(inpaths, cores, buffer_size<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb8-3"><a href="#cb8-3"></a>    <span class="cf">if</span> cores <span class="op">&gt;</span> <span class="dv">1</span>:</span>
-<span id="cb8-4"><a href="#cb8-4"></a>        <span class="cf">return</span> ParallelPipelineRunner(inpaths, n_workers<span class="op">=</span>cores, ...)</span>
-<span id="cb8-5"><a href="#cb8-5"></a>    <span class="cf">else</span>:</span>
-<span id="cb8-6"><a href="#cb8-6"></a>        <span class="cf">return</span> SerialPipelineRunner(inpaths.<span class="bu">open</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># cutadapt/runners.py</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="kw">def</span> make_runner(inpaths, cores, buffer_size<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>    <span class="cf">if</span> cores <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>        <span class="cf">return</span> ParallelPipelineRunner(inpaths, n_workers<span class="op">=</span>cores, ...)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>        <span class="cf">return</span> SerialPipelineRunner(inpaths.<span class="bu">open</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="双端模式" class="level2" data-number="5">
@@ -529,51 +541,51 @@ OutputFiles(proxied=True/False)
 <p>cutadapt 也提供了完整的双端 API，接口和单端几乎一样，只是每个方法多了一个 read2 参数。</p>
 <section id="核心类" class="level3" data-number="5.1">
 <h3 data-number="5.1" class="anchored" data-anchor-id="核心类"><span class="header-section-number">5.1</span> 核心类</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># cutadapt/modifiers.py</span></span>
-<span id="cb9-2"><a href="#cb9-2"></a><span class="kw">class</span> PairedEndModifier(ABC):</span>
-<span id="cb9-3"><a href="#cb9-3"></a>    <span class="at">@abstractmethod</span></span>
-<span id="cb9-4"><a href="#cb9-4"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(</span>
-<span id="cb9-5"><a href="#cb9-5"></a>        <span class="va">self</span>, read1: SequenceRecord, read2: SequenceRecord,</span>
-<span id="cb9-6"><a href="#cb9-6"></a>        info1: ModificationInfo, info2: ModificationInfo,</span>
-<span id="cb9-7"><a href="#cb9-7"></a>    ) <span class="op">-&gt;</span> Tuple[SequenceRecord, SequenceRecord]</span>
-<span id="cb9-8"><a href="#cb9-8"></a></span>
-<span id="cb9-9"><a href="#cb9-9"></a><span class="co"># cutadapt/steps.py</span></span>
-<span id="cb9-10"><a href="#cb9-10"></a><span class="kw">class</span> PairedEndStep(ABC):</span>
-<span id="cb9-11"><a href="#cb9-11"></a>    <span class="at">@abstractmethod</span></span>
-<span id="cb9-12"><a href="#cb9-12"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read1, read2, info1, info2) <span class="op">-&gt;</span> Optional[RecordPair]</span>
-<span id="cb9-13"><a href="#cb9-13"></a></span>
-<span id="cb9-14"><a href="#cb9-14"></a><span class="co"># cutadapt/steps.py</span></span>
-<span id="cb9-15"><a href="#cb9-15"></a><span class="kw">class</span> PairedEndSink(PairedEndStep):</span>
-<span id="cb9-16"><a href="#cb9-16"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read1, read2, info1, info2):</span>
-<span id="cb9-17"><a href="#cb9-17"></a>        <span class="va">self</span>.writer.write(read1, read2)</span>
-<span id="cb9-18"><a href="#cb9-18"></a>        <span class="cf">return</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co"># cutadapt/modifiers.py</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="kw">class</span> PairedEndModifier(ABC):</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>    <span class="at">@abstractmethod</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>        <span class="va">self</span>, read1: SequenceRecord, read2: SequenceRecord,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>        info1: ModificationInfo, info2: ModificationInfo,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a>    ) <span class="op">-&gt;</span> Tuple[SequenceRecord, SequenceRecord]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a><span class="co"># cutadapt/steps.py</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a><span class="kw">class</span> PairedEndStep(ABC):</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>    <span class="at">@abstractmethod</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read1, read2, info1, info2) <span class="op">-&gt;</span> Optional[RecordPair]</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a><span class="co"># cutadapt/steps.py</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a><span class="kw">class</span> PairedEndSink(PairedEndStep):</span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read1, read2, info1, info2):</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>        <span class="va">self</span>.writer.write(read1, read2)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>        <span class="cf">return</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="组装差异" class="level3" data-number="5.2">
 <h3 data-number="5.2" class="anchored" data-anchor-id="组装差异"><span class="header-section-number">5.2</span> 组装差异</h3>
 <p>双端模式只需把 <code>SingleEndPipeline</code> 替换为 <code>PairedEndPipeline</code>，输入传两个文件路径：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># 输入：两个文件</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>input_paths <span class="op">=</span> InputPaths(<span class="st">"R1.fastq.gz"</span>, <span class="st">"R2.fastq.gz"</span>, interleaved<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb10-3"><a href="#cb10-3"></a></span>
-<span id="cb10-4"><a href="#cb10-4"></a><span class="cf">with</span> make_runner(input_paths, cores<span class="op">=</span><span class="dv">4</span>) <span class="im">as</span> runner:</span>
-<span id="cb10-5"><a href="#cb10-5"></a>    outfiles <span class="op">=</span> OutputFiles(</span>
-<span id="cb10-6"><a href="#cb10-6"></a>        proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
-<span id="cb10-7"><a href="#cb10-7"></a>        qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
-<span id="cb10-8"><a href="#cb10-8"></a>        file_opener<span class="op">=</span>file_opener,</span>
-<span id="cb10-9"><a href="#cb10-9"></a>        interleaved<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb10-10"><a href="#cb10-10"></a>    )</span>
-<span id="cb10-11"><a href="#cb10-11"></a>    writer <span class="op">=</span> outfiles.open_record_writer(<span class="st">"R1_out.fq.gz"</span>, <span class="st">"R2_out.fq.gz"</span>)</span>
-<span id="cb10-12"><a href="#cb10-12"></a></span>
-<span id="cb10-13"><a href="#cb10-13"></a>    <span class="co"># modifiers 支持两种形式：</span></span>
-<span id="cb10-14"><a href="#cb10-14"></a>    <span class="co"># 1. PairedEndModifier 子类（直接操作 read pair）</span></span>
-<span id="cb10-15"><a href="#cb10-15"></a>    <span class="co"># 2. 元组 (SingleEndModifier, SingleEndModifier)——分别作用于 R1 和 R2</span></span>
-<span id="cb10-16"><a href="#cb10-16"></a>    modifiers <span class="op">=</span> [</span>
-<span id="cb10-17"><a href="#cb10-17"></a>        (barcode_corrector_r1, barcode_corrector_r2),  <span class="co"># 元组形式</span></span>
-<span id="cb10-18"><a href="#cb10-18"></a>        PairedEndRenamer(<span class="st">"sample"</span>),                     <span class="co"># PairedEndModifier 子类</span></span>
-<span id="cb10-19"><a href="#cb10-19"></a>    ]</span>
-<span id="cb10-20"><a href="#cb10-20"></a>    sink <span class="op">=</span> PairedEndSink(writer)</span>
-<span id="cb10-21"><a href="#cb10-21"></a></span>
-<span id="cb10-22"><a href="#cb10-22"></a>    pipeline <span class="op">=</span> PairedEndPipeline(modifiers<span class="op">=</span>modifiers, steps<span class="op">=</span>[sink])</span>
-<span id="cb10-23"><a href="#cb10-23"></a>    stats <span class="op">=</span> runner.run(pipeline, DummyProgress(), outfiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># 输入：两个文件</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>input_paths <span class="op">=</span> InputPaths(<span class="st">"R1.fastq.gz"</span>, <span class="st">"R2.fastq.gz"</span>, interleaved<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a><span class="cf">with</span> make_runner(input_paths, cores<span class="op">=</span><span class="dv">4</span>) <span class="im">as</span> runner:</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    outfiles <span class="op">=</span> OutputFiles(</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>        proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>        qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>        file_opener<span class="op">=</span>file_opener,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>        interleaved<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>    )</span>
+<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>    writer <span class="op">=</span> outfiles.open_record_writer(<span class="st">"R1_out.fq.gz"</span>, <span class="st">"R2_out.fq.gz"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a>    <span class="co"># modifiers 支持两种形式：</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a>    <span class="co"># 1. PairedEndModifier 子类（直接操作 read pair）</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a>    <span class="co"># 2. 元组 (SingleEndModifier, SingleEndModifier)——分别作用于 R1 和 R2</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a>    modifiers <span class="op">=</span> [</span>
+<span id="cb10-17"><a href="#cb10-17" aria-label="17"></a>        (barcode_corrector_r1, barcode_corrector_r2),  <span class="co"># 元组形式</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-label="18"></a>        PairedEndRenamer(<span class="st">"sample"</span>),                     <span class="co"># PairedEndModifier 子类</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-label="19"></a>    ]</span>
+<span id="cb10-20"><a href="#cb10-20" aria-label="20"></a>    sink <span class="op">=</span> PairedEndSink(writer)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-label="21"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-label="22"></a>    pipeline <span class="op">=</span> PairedEndPipeline(modifiers<span class="op">=</span>modifiers, steps<span class="op">=</span>[sink])</span>
+<span id="cb10-23"><a href="#cb10-23" aria-label="23"></a>    stats <span class="op">=</span> runner.run(pipeline, DummyProgress(), outfiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>PairedEndPipeline</code> 的 <code>modifiers</code> 列表支持混合使用：元组形式的 <code>(mod1, mod2)</code> 会被自动包装为 <code>PairedEndModifierWrapper</code>，<code>PairedEndModifier</code> 子类直接使用。元组中的元素可以设为 <code>None</code> 表示只处理其中一端。</p>
 </section>
 </section>
@@ -610,62 +622,62 @@ OutputFiles(proxied=True/False)
 </section>
 <section id="实现-singleendmodifier" class="level3" data-number="6.2">
 <h3 data-number="6.2" class="anchored" data-anchor-id="实现-singleendmodifier"><span class="header-section-number">6.2</span> 实现 SingleEndModifier</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1"></a><span class="im">from</span> cutadapt.modifiers <span class="im">import</span> SingleEndModifier</span>
-<span id="cb12-2"><a href="#cb12-2"></a></span>
-<span id="cb12-3"><a href="#cb12-3"></a><span class="kw">class</span> BarcodeCorrectorModifier(SingleEndModifier):</span>
-<span id="cb12-4"><a href="#cb12-4"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, corrector, barcode_length):</span>
-<span id="cb12-5"><a href="#cb12-5"></a>        <span class="va">self</span>.corrector <span class="op">=</span> corrector</span>
-<span id="cb12-6"><a href="#cb12-6"></a>        <span class="va">self</span>.barcode_length <span class="op">=</span> barcode_length</span>
-<span id="cb12-7"><a href="#cb12-7"></a>        <span class="va">self</span>.corrected <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb12-8"><a href="#cb12-8"></a>        <span class="va">self</span>.total <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb12-9"><a href="#cb12-9"></a></span>
-<span id="cb12-10"><a href="#cb12-10"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
-<span id="cb12-11"><a href="#cb12-11"></a>        <span class="va">self</span>.total <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb12-12"><a href="#cb12-12"></a>        bl <span class="op">=</span> <span class="va">self</span>.barcode_length</span>
-<span id="cb12-13"><a href="#cb12-13"></a>        barcode <span class="op">=</span> read.sequence[:bl]</span>
-<span id="cb12-14"><a href="#cb12-14"></a></span>
-<span id="cb12-15"><a href="#cb12-15"></a>        corrected <span class="op">=</span> <span class="va">self</span>.corrector.correct(barcode)</span>
-<span id="cb12-16"><a href="#cb12-16"></a>        <span class="cf">if</span> corrected <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> corrected <span class="op">!=</span> barcode:</span>
-<span id="cb12-17"><a href="#cb12-17"></a>            <span class="va">self</span>.corrected <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb12-18"><a href="#cb12-18"></a>            new_seq <span class="op">=</span> corrected <span class="op">+</span> read.sequence[bl:]</span>
-<span id="cb12-19"><a href="#cb12-19"></a>            read <span class="op">=</span> SequenceRecord(read.name, new_seq, read.qualities)</span>
-<span id="cb12-20"><a href="#cb12-20"></a></span>
-<span id="cb12-21"><a href="#cb12-21"></a>        corr_tag <span class="op">=</span> corrected <span class="cf">if</span> (corrected <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> corrected <span class="op">!=</span> barcode) <span class="cf">else</span> <span class="st">""</span></span>
-<span id="cb12-22"><a href="#cb12-22"></a>        read <span class="op">=</span> SequenceRecord(</span>
-<span id="cb12-23"><a href="#cb12-23"></a>            <span class="ss">f"</span><span class="sc">{</span>read<span class="sc">.</span>name<span class="sc">}</span><span class="ss">|||CR:Z:</span><span class="sc">{</span>barcode<span class="sc">}</span><span class="ss">|||CB:Z:</span><span class="sc">{</span>corr_tag<span class="sc">}</span><span class="ss">"</span>,</span>
-<span id="cb12-24"><a href="#cb12-24"></a>            read.sequence, read.qualities,</span>
-<span id="cb12-25"><a href="#cb12-25"></a>        )</span>
-<span id="cb12-26"><a href="#cb12-26"></a>        <span class="cf">return</span> read</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="im">from</span> cutadapt.modifiers <span class="im">import</span> SingleEndModifier</span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a><span class="kw">class</span> BarcodeCorrectorModifier(SingleEndModifier):</span>
+<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, corrector, barcode_length):</span>
+<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>        <span class="va">self</span>.corrector <span class="op">=</span> corrector</span>
+<span id="cb12-6"><a href="#cb12-6" aria-label="6"></a>        <span class="va">self</span>.barcode_length <span class="op">=</span> barcode_length</span>
+<span id="cb12-7"><a href="#cb12-7" aria-label="7"></a>        <span class="va">self</span>.corrected <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-label="8"></a>        <span class="va">self</span>.total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-label="9"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-label="10"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
+<span id="cb12-11"><a href="#cb12-11" aria-label="11"></a>        <span class="va">self</span>.total <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-label="12"></a>        bl <span class="op">=</span> <span class="va">self</span>.barcode_length</span>
+<span id="cb12-13"><a href="#cb12-13" aria-label="13"></a>        barcode <span class="op">=</span> read.sequence[:bl]</span>
+<span id="cb12-14"><a href="#cb12-14" aria-label="14"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-label="15"></a>        corrected <span class="op">=</span> <span class="va">self</span>.corrector.correct(barcode)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-label="16"></a>        <span class="cf">if</span> corrected <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> corrected <span class="op">!=</span> barcode:</span>
+<span id="cb12-17"><a href="#cb12-17" aria-label="17"></a>            <span class="va">self</span>.corrected <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-label="18"></a>            new_seq <span class="op">=</span> corrected <span class="op">+</span> read.sequence[bl:]</span>
+<span id="cb12-19"><a href="#cb12-19" aria-label="19"></a>            read <span class="op">=</span> SequenceRecord(read.name, new_seq, read.qualities)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-label="20"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-label="21"></a>        corr_tag <span class="op">=</span> corrected <span class="cf">if</span> (corrected <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> corrected <span class="op">!=</span> barcode) <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-label="22"></a>        read <span class="op">=</span> SequenceRecord(</span>
+<span id="cb12-23"><a href="#cb12-23" aria-label="23"></a>            <span class="ss">f"</span><span class="sc">{</span>read<span class="sc">.</span>name<span class="sc">}</span><span class="ss">|||CR:Z:</span><span class="sc">{</span>barcode<span class="sc">}</span><span class="ss">|||CB:Z:</span><span class="sc">{</span>corr_tag<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb12-24"><a href="#cb12-24" aria-label="24"></a>            read.sequence, read.qualities,</span>
+<span id="cb12-25"><a href="#cb12-25" aria-label="25"></a>        )</span>
+<span id="cb12-26"><a href="#cb12-26" aria-label="26"></a>        <span class="cf">return</span> read</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>逻辑很简单：提取前 N 个碱基作为 barcode，调用校正器，成功则替换序列。</p>
 </section>
 <section id="组装-pipeline" class="level3" data-number="6.3">
 <h3 data-number="6.3" class="anchored" data-anchor-id="组装-pipeline"><span class="header-section-number">6.3</span> 组装 Pipeline</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1"></a><span class="im">from</span> cutadapt.files <span class="im">import</span> InputPaths, OutputFiles, FileOpener</span>
-<span id="cb13-2"><a href="#cb13-2"></a><span class="im">from</span> cutadapt.runners <span class="im">import</span> make_runner</span>
-<span id="cb13-3"><a href="#cb13-3"></a><span class="im">from</span> cutadapt.pipeline <span class="im">import</span> SingleEndPipeline</span>
-<span id="cb13-4"><a href="#cb13-4"></a><span class="im">from</span> cutadapt.steps <span class="im">import</span> SingleEndSink</span>
-<span id="cb13-5"><a href="#cb13-5"></a><span class="im">from</span> cutadapt.utils <span class="im">import</span> DummyProgress</span>
-<span id="cb13-6"><a href="#cb13-6"></a></span>
-<span id="cb13-7"><a href="#cb13-7"></a>input_paths <span class="op">=</span> InputPaths(<span class="st">"input.fastq.gz"</span>)</span>
-<span id="cb13-8"><a href="#cb13-8"></a>file_opener <span class="op">=</span> FileOpener(compression_level<span class="op">=</span><span class="dv">1</span>, threads<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb13-9"><a href="#cb13-9"></a></span>
-<span id="cb13-10"><a href="#cb13-10"></a><span class="cf">with</span> make_runner(input_paths, cores<span class="op">=</span><span class="dv">4</span>) <span class="im">as</span> runner:</span>
-<span id="cb13-11"><a href="#cb13-11"></a>    outfiles <span class="op">=</span> OutputFiles(</span>
-<span id="cb13-12"><a href="#cb13-12"></a>        proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
-<span id="cb13-13"><a href="#cb13-13"></a>        qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
-<span id="cb13-14"><a href="#cb13-14"></a>        file_opener<span class="op">=</span>file_opener,</span>
-<span id="cb13-15"><a href="#cb13-15"></a>        interleaved<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb13-16"><a href="#cb13-16"></a>    )</span>
-<span id="cb13-17"><a href="#cb13-17"></a>    writer <span class="op">=</span> outfiles.open_record_writer(<span class="st">"output.fastq.gz"</span>)</span>
-<span id="cb13-18"><a href="#cb13-18"></a></span>
-<span id="cb13-19"><a href="#cb13-19"></a>    bc_modifier <span class="op">=</span> BarcodeCorrectorModifier(corrector, barcode_length)</span>
-<span id="cb13-20"><a href="#cb13-20"></a>    sink <span class="op">=</span> SingleEndSink(writer)</span>
-<span id="cb13-21"><a href="#cb13-21"></a></span>
-<span id="cb13-22"><a href="#cb13-22"></a>    pipeline <span class="op">=</span> SingleEndPipeline(</span>
-<span id="cb13-23"><a href="#cb13-23"></a>        modifiers<span class="op">=</span>[bc_modifier],</span>
-<span id="cb13-24"><a href="#cb13-24"></a>        steps<span class="op">=</span>[sink],</span>
-<span id="cb13-25"><a href="#cb13-25"></a>    )</span>
-<span id="cb13-26"><a href="#cb13-26"></a>    stats <span class="op">=</span> runner.run(pipeline, DummyProgress(), outfiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="im">from</span> cutadapt.files <span class="im">import</span> InputPaths, OutputFiles, FileOpener</span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="im">from</span> cutadapt.runners <span class="im">import</span> make_runner</span>
+<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a><span class="im">from</span> cutadapt.pipeline <span class="im">import</span> SingleEndPipeline</span>
+<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a><span class="im">from</span> cutadapt.steps <span class="im">import</span> SingleEndSink</span>
+<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a><span class="im">from</span> cutadapt.utils <span class="im">import</span> DummyProgress</span>
+<span id="cb13-6"><a href="#cb13-6" aria-label="6"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-label="7"></a>input_paths <span class="op">=</span> InputPaths(<span class="st">"input.fastq.gz"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-label="8"></a>file_opener <span class="op">=</span> FileOpener(compression_level<span class="op">=</span><span class="dv">1</span>, threads<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-label="9"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-label="10"></a><span class="cf">with</span> make_runner(input_paths, cores<span class="op">=</span><span class="dv">4</span>) <span class="im">as</span> runner:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-label="11"></a>    outfiles <span class="op">=</span> OutputFiles(</span>
+<span id="cb13-12"><a href="#cb13-12" aria-label="12"></a>        proxied<span class="op">=</span>cores <span class="op">&gt;</span> <span class="dv">1</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-label="13"></a>        qualities<span class="op">=</span>runner.input_file_format().has_qualities(),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-label="14"></a>        file_opener<span class="op">=</span>file_opener,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-label="15"></a>        interleaved<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-label="16"></a>    )</span>
+<span id="cb13-17"><a href="#cb13-17" aria-label="17"></a>    writer <span class="op">=</span> outfiles.open_record_writer(<span class="st">"output.fastq.gz"</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-label="18"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-label="19"></a>    bc_modifier <span class="op">=</span> BarcodeCorrectorModifier(corrector, barcode_length)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-label="20"></a>    sink <span class="op">=</span> SingleEndSink(writer)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-label="21"></a></span>
+<span id="cb13-22"><a href="#cb13-22" aria-label="22"></a>    pipeline <span class="op">=</span> SingleEndPipeline(</span>
+<span id="cb13-23"><a href="#cb13-23" aria-label="23"></a>        modifiers<span class="op">=</span>[bc_modifier],</span>
+<span id="cb13-24"><a href="#cb13-24" aria-label="24"></a>        steps<span class="op">=</span>[sink],</span>
+<span id="cb13-25"><a href="#cb13-25" aria-label="25"></a>    )</span>
+<span id="cb13-26"><a href="#cb13-26" aria-label="26"></a>    stats <span class="op">=</span> runner.run(pipeline, DummyProgress(), outfiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>整个流程就是：构建 modifier → 构建 sink → 组装 pipeline → 运行。cutadapt 负责：</p>
 <ul>
 <li>多进程的创建和通信</li>
@@ -678,11 +690,11 @@ OutputFiles(proxied=True/False)
 <section id="完整脚本" class="level3" data-number="6.4">
 <h3 data-number="6.4" class="anchored" data-anchor-id="完整脚本"><span class="header-section-number">6.4</span> 完整脚本</h3>
 <p>完整脚本封装为 typer CLI 工具：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1"></a><span class="co"># 安装依赖</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a><span class="ex">pip</span> install cutadapt dnaio typer levenshtein</span>
-<span id="cb14-3"><a href="#cb14-3"></a></span>
-<span id="cb14-4"><a href="#cb14-4"></a><span class="co"># 运行</span></span>
-<span id="cb14-5"><a href="#cb14-5"></a><span class="ex">python</span> fastq_bc.py input.fastq.gz <span class="at">-w</span> whitelist.txt <span class="at">-o</span> output.fastq.gz <span class="at">-c</span> 4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co"># 安装依赖</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a><span class="ex">pip</span> install cutadapt dnaio typer levenshtein</span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a><span class="co"># 运行</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a><span class="ex">python</span> fastq_bc.py input.fastq.gz <span class="at">-w</span> whitelist.txt <span class="at">-o</span> output.fastq.gz <span class="at">-c</span> 4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>参数说明：</p>
 <table class="caption-top table">
 <thead>
@@ -732,12 +744,12 @@ OutputFiles(proxied=True/False)
 <h2 data-number="7" class="anchored" data-anchor-id="扩展思路"><span class="header-section-number">7</span> 扩展思路</h2>
 <p>理解了这个框架后，可以很方便地扩展其他处理逻辑：</p>
 <p><strong>添加质量过滤</strong>：实现一个 <code>SingleEndStep</code>，不满足质量阈值时返回 <code>None</code> 丢弃 read：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1"></a><span class="kw">class</span> QualityFilter(SingleEndStep):</span>
-<span id="cb15-2"><a href="#cb15-2"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
-<span id="cb15-3"><a href="#cb15-3"></a>        avg_quality <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">ord</span>(c) <span class="op">-</span> <span class="dv">33</span> <span class="cf">for</span> c <span class="kw">in</span> read.qualities) <span class="op">/</span> <span class="bu">len</span>(read.qualities)</span>
-<span id="cb15-4"><a href="#cb15-4"></a>        <span class="cf">if</span> avg_quality <span class="op">&lt;</span> <span class="va">self</span>.min_quality:</span>
-<span id="cb15-5"><a href="#cb15-5"></a>            <span class="cf">return</span> <span class="va">None</span>  <span class="co"># 丢弃</span></span>
-<span id="cb15-6"><a href="#cb15-6"></a>        <span class="cf">return</span> read</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="kw">class</span> QualityFilter(SingleEndStep):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__call__</span>(<span class="va">self</span>, read, info):</span>
+<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>        avg_quality <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">ord</span>(c) <span class="op">-</span> <span class="dv">33</span> <span class="cf">for</span> c <span class="kw">in</span> read.qualities) <span class="op">/</span> <span class="bu">len</span>(read.qualities)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-label="4"></a>        <span class="cf">if</span> avg_quality <span class="op">&lt;</span> <span class="va">self</span>.min_quality:</span>
+<span id="cb15-5"><a href="#cb15-5" aria-label="5"></a>            <span class="cf">return</span> <span class="va">None</span>  <span class="co"># 丢弃</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-label="6"></a>        <span class="cf">return</span> read</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>多个 modifier 和 step 可以自由组合到同一个 pipeline 中，cutadapt 会按顺序执行。</p>
 
 
@@ -749,15 +761,50 @@ OutputFiles(proxied=True/False)
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -836,7 +883,8 @@ OutputFiles(proxied=True/False)
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -845,8 +893,69 @@ OutputFiles(proxied=True/False)
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -860,6 +969,7 @@ OutputFiles(proxied=True/False)
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1022,44 +1132,54 @@ OutputFiles(proxied=True/False)
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1157,6 +1277,9 @@ OutputFiles(proxied=True/False)
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

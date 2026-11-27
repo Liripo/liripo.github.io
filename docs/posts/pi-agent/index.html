@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -121,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -144,6 +148,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -173,13 +178,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -273,6 +284,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -287,15 +299,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -322,8 +333,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -376,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -419,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -498,16 +510,16 @@ Tip
 <section id="agentsession核心抽象" class="level3" data-number="3.1">
 <h3 data-number="3.1" class="anchored" data-anchor-id="agentsession核心抽象"><span class="header-section-number">3.1</span> AgentSession：核心抽象</h3>
 <p><code>AgentSession</code> 是 pi 的核心抽象，管理整个 Agent 的生命周期。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="im">export</span> <span class="kw">class</span> AgentSession {</span>
-<span id="cb1-3"><a href="#cb1-3"></a>  <span class="co">// 核心职责：</span></span>
-<span id="cb1-4"><a href="#cb1-4"></a>  <span class="co">// 1. Agent 状态访问（模型、消息、流式状态）</span></span>
-<span id="cb1-5"><a href="#cb1-5"></a>  <span class="co">// 2. 事件订阅（自动会话持久化）</span></span>
-<span id="cb1-6"><a href="#cb1-6"></a>  <span class="co">// 3. 模型和思考级别管理</span></span>
-<span id="cb1-7"><a href="#cb1-7"></a>  <span class="co">// 4. 压缩（手动和自动）</span></span>
-<span id="cb1-8"><a href="#cb1-8"></a>  <span class="co">// 5. 工具注册管理</span></span>
-<span id="cb1-9"><a href="#cb1-9"></a>  <span class="co">// 6. 系统提示构建</span></span>
-<span id="cb1-10"><a href="#cb1-10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="im">export</span> <span class="kw">class</span> AgentSession {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>  <span class="co">// 核心职责：</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>  <span class="co">// 1. Agent 状态访问（模型、消息、流式状态）</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  <span class="co">// 2. 事件订阅（自动会话持久化）</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="co">// 3. 模型和思考级别管理</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>  <span class="co">// 4. 压缩（手动和自动）</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>  <span class="co">// 5. 工具注册管理</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>  <span class="co">// 6. 系统提示构建</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -525,14 +537,14 @@ Note
 <section id="agent-类循环驱动" class="level3" data-number="3.2">
 <h3 data-number="3.2" class="anchored" data-anchor-id="agent-类循环驱动"><span class="header-section-number">3.2</span> Agent 类：循环驱动</h3>
 <p><code>Agent</code> 类（来自 <code>pi-agent-core</code>）负责驱动整个 Agent 循环：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1"></a><span class="co">// packages/agent/src/agent.ts</span></span>
-<span id="cb2-2"><a href="#cb2-2"></a><span class="im">export</span> <span class="kw">class</span> Agent {</span>
-<span id="cb2-3"><a href="#cb2-3"></a>  <span class="co">// 职责：</span></span>
-<span id="cb2-4"><a href="#cb2-4"></a>  <span class="co">// 1. 流式 LLM 响应</span></span>
-<span id="cb2-5"><a href="#cb2-5"></a>  <span class="co">// 2. 工具调用执行</span></span>
-<span id="cb2-6"><a href="#cb2-6"></a>  <span class="co">// 3. 消息队列管理（steering 和 follow-up）</span></span>
-<span id="cb2-7"><a href="#cb2-7"></a>  <span class="co">// 4. 中止处理</span></span>
-<span id="cb2-8"><a href="#cb2-8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co">// packages/agent/src/agent.ts</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="im">export</span> <span class="kw">class</span> Agent {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="co">// 职责：</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="co">// 1. 流式 LLM 响应</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="co">// 2. 工具调用执行</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>  <span class="co">// 3. 消息队列管理（steering 和 follow-up）</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>  <span class="co">// 4. 中止处理</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="工具系统" class="level3" data-number="3.3">
 <h3 data-number="3.3" class="anchored" data-anchor-id="工具系统"><span class="header-section-number">3.3</span> 工具系统</h3>
@@ -584,14 +596,14 @@ Note
 </tbody>
 </table>
 <p>每个工具都是一个 <code>ToolDefinition</code> 对象：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb3-1"><a href="#cb3-1"></a><span class="kw">interface</span> ToolDefinition {</span>
-<span id="cb3-2"><a href="#cb3-2"></a>  name<span class="op">:</span> <span class="dt">string</span></span>
-<span id="cb3-3"><a href="#cb3-3"></a>  label<span class="op">:</span> <span class="dt">string</span></span>
-<span id="cb3-4"><a href="#cb3-4"></a>  description<span class="op">:</span> <span class="dt">string</span></span>
-<span id="cb3-5"><a href="#cb3-5"></a>  parameters<span class="op">:</span> TSchema  <span class="co">// TypeBox schema</span></span>
-<span id="cb3-6"><a href="#cb3-6"></a>  execute<span class="op">:</span> (params<span class="op">:</span> <span class="dt">any</span>) <span class="kw">=&gt;</span> <span class="bu">Promise</span><span class="op">&lt;</span>ToolResult<span class="op">&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7"></a>  render<span class="op">?:</span> (params<span class="op">:</span> <span class="dt">any</span>) <span class="kw">=&gt;</span> <span class="dt">string</span>  <span class="co">// TUI 渲染</span></span>
-<span id="cb3-8"><a href="#cb3-8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="kw">interface</span> ToolDefinition {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  name<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  label<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>  description<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>  parameters<span class="op">:</span> TSchema  <span class="co">// TypeBox schema</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>  execute<span class="op">:</span> (params<span class="op">:</span> <span class="dt">any</span>) <span class="kw">=&gt;</span> <span class="bu">Promise</span><span class="op">&lt;</span>ToolResult<span class="op">&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>  render<span class="op">?:</span> (params<span class="op">:</span> <span class="dt">any</span>) <span class="kw">=&gt;</span> <span class="dt">string</span>  <span class="co">// TUI 渲染</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="agent-循环" class="level2" data-number="4">
@@ -602,6 +614,7 @@ Note
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A[用户输入] --&gt; B[prompt text]
     B --&gt; C{扩展命令?}
@@ -630,31 +643,31 @@ Note
 <section id="主循环流程" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="主循环流程"><span class="header-section-number">4.1</span> 主循环流程</h3>
 <p>让我们深入分析 <code>AgentSession.prompt()</code> 的实现：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a><span class="kw">async</span> <span class="fu">prompt</span>(text<span class="op">:</span> <span class="dt">string</span><span class="op">,</span> options<span class="op">?:</span> PromptOptions) {</span>
-<span id="cb4-3"><a href="#cb4-3"></a>  <span class="co">// 1. 处理扩展命令（/command）</span></span>
-<span id="cb4-4"><a href="#cb4-4"></a>  <span class="co">// 2. 发射 input 事件供扩展拦截</span></span>
-<span id="cb4-5"><a href="#cb4-5"></a>  <span class="co">// 3. 展开技能命令（/skill:name）</span></span>
-<span id="cb4-6"><a href="#cb4-6"></a>  <span class="co">// 4. 展开提示模板</span></span>
-<span id="cb4-7"><a href="#cb4-7"></a>  <span class="co">// 5. 如果正在流式处理，排队等待</span></span>
-<span id="cb4-8"><a href="#cb4-8"></a>  <span class="co">// 6. 验证模型和 API 密钥</span></span>
-<span id="cb4-9"><a href="#cb4-9"></a>  <span class="co">// 7. 构建消息数组</span></span>
-<span id="cb4-10"><a href="#cb4-10"></a>  <span class="co">// 8. 发射 before_agent_start 事件</span></span>
-<span id="cb4-11"><a href="#cb4-11"></a>  <span class="co">// 9. 调用 _runAgentPrompt()</span></span>
-<span id="cb4-12"><a href="#cb4-12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="kw">async</span> <span class="fu">prompt</span>(text<span class="op">:</span> <span class="dt">string</span><span class="op">,</span> options<span class="op">?:</span> PromptOptions) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="co">// 1. 处理扩展命令（/command）</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="co">// 2. 发射 input 事件供扩展拦截</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>  <span class="co">// 3. 展开技能命令（/skill:name）</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>  <span class="co">// 4. 展开提示模板</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>  <span class="co">// 5. 如果正在流式处理，排队等待</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>  <span class="co">// 6. 验证模型和 API 密钥</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>  <span class="co">// 7. 构建消息数组</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-label="10"></a>  <span class="co">// 8. 发射 before_agent_start 事件</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-label="11"></a>  <span class="co">// 9. 调用 _runAgentPrompt()</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="核心循环" class="level3" data-number="4.2">
 <h3 data-number="4.2" class="anchored" data-anchor-id="核心循环"><span class="header-section-number">4.2</span> 核心循环</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="kw">private</span> <span class="kw">async</span> <span class="fu">_runAgentPrompt</span>(messages<span class="op">:</span> Message[]) {</span>
-<span id="cb5-3"><a href="#cb5-3"></a>  <span class="co">// 核心循环</span></span>
-<span id="cb5-4"><a href="#cb5-4"></a>  <span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="at">agent</span><span class="op">.</span><span class="fu">prompt</span>(messages)</span>
-<span id="cb5-5"><a href="#cb5-5"></a>  </span>
-<span id="cb5-6"><a href="#cb5-6"></a>  <span class="co">// 后处理：重试和压缩检查</span></span>
-<span id="cb5-7"><a href="#cb5-7"></a>  <span class="cf">while</span> (<span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="fu">_handlePostAgentRun</span>()) {</span>
-<span id="cb5-8"><a href="#cb5-8"></a>    <span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="at">agent</span><span class="op">.</span><span class="fu">continue</span>()</span>
-<span id="cb5-9"><a href="#cb5-9"></a>  }</span>
-<span id="cb5-10"><a href="#cb5-10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="kw">private</span> <span class="kw">async</span> <span class="fu">_runAgentPrompt</span>(messages<span class="op">:</span> Message[]) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="co">// 核心循环</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="at">agent</span><span class="op">.</span><span class="fu">prompt</span>(messages)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  </span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="co">// 后处理：重试和压缩检查</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>  <span class="cf">while</span> (<span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="fu">_handlePostAgentRun</span>()) {</span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>    <span class="cf">await</span> <span class="kw">this</span><span class="op">.</span><span class="at">agent</span><span class="op">.</span><span class="fu">continue</span>()</span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>  }</span>
+<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -671,12 +684,12 @@ Tip
 </section>
 <section id="后处理逻辑" class="level3" data-number="4.3">
 <h3 data-number="4.3" class="anchored" data-anchor-id="后处理逻辑"><span class="header-section-number">4.3</span> 后处理逻辑</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a><span class="kw">private</span> <span class="kw">async</span> <span class="fu">_handlePostAgentRun</span>()<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">boolean</span><span class="op">&gt;</span> {</span>
-<span id="cb6-3"><a href="#cb6-3"></a>  <span class="co">// 1. 检查可重试错误（自动重试并退避）</span></span>
-<span id="cb6-4"><a href="#cb6-4"></a>  <span class="co">// 2. 检查是否需要压缩（上下文溢出或阈值）</span></span>
-<span id="cb6-5"><a href="#cb6-5"></a>  <span class="co">// 3. 返回 true 继续循环，false 退出</span></span>
-<span id="cb6-6"><a href="#cb6-6"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/agent-session.ts</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="kw">private</span> <span class="kw">async</span> <span class="fu">_handlePostAgentRun</span>()<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">boolean</span><span class="op">&gt;</span> {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="co">// 1. 检查可重试错误（自动重试并退避）</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  <span class="co">// 2. 检查是否需要压缩（上下文溢出或阈值）</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  <span class="co">// 3. 返回 true 继续循环，false 退出</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="扩展系统" class="level2" data-number="5">
@@ -685,24 +698,24 @@ Tip
 <section id="extension-api" class="level3" data-number="5.1">
 <h3 data-number="5.1" class="anchored" data-anchor-id="extension-api"><span class="header-section-number">5.1</span> Extension API</h3>
 <p>扩展是 TypeScript 模块，导出一个接收 <code>ExtensionAPI</code> 的工厂函数：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1"></a><span class="co">// packages/coding-agent/src/core/extensions/types.ts</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a><span class="im">export</span> <span class="kw">interface</span> ExtensionAPI {</span>
-<span id="cb7-3"><a href="#cb7-3"></a>  <span class="co">// 订阅 30+ 生命周期事件</span></span>
-<span id="cb7-4"><a href="#cb7-4"></a>  <span class="fu">on</span>(event<span class="op">:</span> <span class="dt">string</span><span class="op">,</span> handler<span class="op">:</span> <span class="bu">Function</span>)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-5"><a href="#cb7-5"></a>  </span>
-<span id="cb7-6"><a href="#cb7-6"></a>  <span class="co">// 注册自定义工具</span></span>
-<span id="cb7-7"><a href="#cb7-7"></a>  <span class="fu">registerTool</span>(tool<span class="op">:</span> ToolDefinition)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-8"><a href="#cb7-8"></a>  </span>
-<span id="cb7-9"><a href="#cb7-9"></a>  <span class="co">// 注册命令、快捷键、CLI 标志</span></span>
-<span id="cb7-10"><a href="#cb7-10"></a>  <span class="fu">registerCommand</span>(command<span class="op">:</span> Command)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-11"><a href="#cb7-11"></a>  <span class="fu">registerShortcut</span>(shortcut<span class="op">:</span> Shortcut)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-12"><a href="#cb7-12"></a>  <span class="fu">registerCliFlag</span>(flag<span class="op">:</span> CliFlag)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-13"><a href="#cb7-13"></a>  </span>
-<span id="cb7-14"><a href="#cb7-14"></a>  <span class="co">// UI 交互原语</span></span>
-<span id="cb7-15"><a href="#cb7-15"></a>  <span class="fu">showSelector</span>(options<span class="op">:</span> SelectorOptions)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">&gt;</span></span>
-<span id="cb7-16"><a href="#cb7-16"></a>  <span class="fu">showConfirmation</span>(message<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">boolean</span><span class="op">&gt;</span></span>
-<span id="cb7-17"><a href="#cb7-17"></a>  <span class="fu">showNotification</span>(message<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">void</span></span>
-<span id="cb7-18"><a href="#cb7-18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/extensions/types.ts</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="im">export</span> <span class="kw">interface</span> ExtensionAPI {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="co">// 订阅 30+ 生命周期事件</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  <span class="fu">on</span>(event<span class="op">:</span> <span class="dt">string</span><span class="op">,</span> handler<span class="op">:</span> <span class="bu">Function</span>)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>  </span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>  <span class="co">// 注册自定义工具</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>  <span class="fu">registerTool</span>(tool<span class="op">:</span> ToolDefinition)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>  </span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>  <span class="co">// 注册命令、快捷键、CLI 标志</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>  <span class="fu">registerCommand</span>(command<span class="op">:</span> Command)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>  <span class="fu">registerShortcut</span>(shortcut<span class="op">:</span> Shortcut)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a>  <span class="fu">registerCliFlag</span>(flag<span class="op">:</span> CliFlag)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a>  </span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>  <span class="co">// UI 交互原语</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>  <span class="fu">showSelector</span>(options<span class="op">:</span> SelectorOptions)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">&gt;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="16"></a>  <span class="fu">showConfirmation</span>(message<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span><span class="dt">boolean</span><span class="op">&gt;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="17"></a>  <span class="fu">showNotification</span>(message<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">void</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="关键生命周期事件" class="level3" data-number="5.2">
 <h3 data-number="5.2" class="anchored" data-anchor-id="关键生命周期事件"><span class="header-section-number">5.2</span> 关键生命周期事件</h3>
@@ -772,18 +785,19 @@ Note
 <section id="jsonl-会话存储" class="level3" data-number="6.1">
 <h3 data-number="6.1" class="anchored" data-anchor-id="jsonl-会话存储"><span class="header-section-number">6.1</span> JSONL 会话存储</h3>
 <p>pi 使用 JSONL 格式存储会话，采用树形结构：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb8-1"><a href="#cb8-1"></a><span class="kw">interface</span> SessionEntry {</span>
-<span id="cb8-2"><a href="#cb8-2"></a>  id<span class="op">:</span> <span class="dt">string</span></span>
-<span id="cb8-3"><a href="#cb8-3"></a>  parentId<span class="op">?:</span> <span class="dt">string</span>  <span class="co">// 父节点 ID，形成树形结构</span></span>
-<span id="cb8-4"><a href="#cb8-4"></a>  type<span class="op">:</span> <span class="st">'message'</span> <span class="op">|</span> <span class="st">'thinking_level_change'</span> <span class="op">|</span> <span class="st">'model_change'</span> </span>
-<span id="cb8-5"><a href="#cb8-5"></a>        <span class="op">|</span> <span class="st">'compaction'</span> <span class="op">|</span> <span class="st">'branch_summary'</span> <span class="op">|</span> <span class="st">'custom'</span></span>
-<span id="cb8-6"><a href="#cb8-6"></a>  data<span class="op">:</span> <span class="dt">any</span></span>
-<span id="cb8-7"><a href="#cb8-7"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="kw">interface</span> SessionEntry {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  id<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  parentId<span class="op">?:</span> <span class="dt">string</span>  <span class="co">// 父节点 ID，形成树形结构</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  type<span class="op">:</span> <span class="st">'message'</span> <span class="op">|</span> <span class="st">'thinking_level_change'</span> <span class="op">|</span> <span class="st">'model_change'</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>        <span class="op">|</span> <span class="st">'compaction'</span> <span class="op">|</span> <span class="st">'branch_summary'</span> <span class="op">|</span> <span class="st">'custom'</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>  data<span class="op">:</span> <span class="dt">any</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">graph TD
     A[根节点] --&gt; B[消息 1]
     B --&gt; C[消息 2]
@@ -805,9 +819,9 @@ Note
 <section id="叶子节点与上下文" class="level3" data-number="6.2">
 <h3 data-number="6.2" class="anchored" data-anchor-id="叶子节点与上下文"><span class="header-section-number">6.2</span> 叶子节点与上下文</h3>
 <p>关键概念：<strong><code>leafId</code> 决定模型看到的上下文路径</strong>。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb9-1"><a href="#cb9-1"></a><span class="co">// packages/coding-agent/src/core/session-manager.ts</span></span>
-<span id="cb9-2"><a href="#cb9-2"></a><span class="co">// 叶子节点是当前会话路径的终点</span></span>
-<span id="cb9-3"><a href="#cb9-3"></a><span class="co">// 模型只看到从根节点到叶子节点的路径上的消息</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource typescript number-lines code-with-copy"><code class="sourceCode typescript"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co">// packages/coding-agent/src/core/session-manager.ts</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="co">// 叶子节点是当前会话路径的终点</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="co">// 模型只看到从根节点到叶子节点的路径上的消息</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>这种设计使得会话支持分支和切换，而不需要复制整个历史记录。</p>
 </section>
 <section id="压缩机制" class="level3" data-number="6.3">
@@ -818,6 +832,7 @@ Note
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
     A[完整历史] --&gt; B{需要压缩?}
     B --&gt;|是| C[摘要旧消息]
@@ -893,14 +908,14 @@ Tip
 <section id="技能系统" class="level3" data-number="7.2">
 <h3 data-number="7.2" class="anchored" data-anchor-id="技能系统"><span class="header-section-number">7.2</span> 技能系统</h3>
 <p>技能是按需加载的能力包，遵循 Agent Skills 标准：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1"></a><span class="fu"># SKILL.md 格式</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>---</span>
-<span id="cb10-3"><a href="#cb10-3"></a>name: my-skill</span>
-<span id="cb10-4"><a href="#cb10-4"></a>description: 描述技能功能</span>
-<span id="cb10-5"><a href="#cb10-5"></a>---</span>
-<span id="cb10-6"><a href="#cb10-6"></a></span>
-<span id="cb10-7"><a href="#cb10-7"></a><span class="fu">## 使用说明</span></span>
-<span id="cb10-8"><a href="#cb10-8"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu"># SKILL.md 格式</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>---</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>name: my-skill</span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>description: 描述技能功能</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>---</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="fu">## 使用说明</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>通过 <code>/skill:name</code> 调用</li>
 <li>或由 Agent 自动加载</li>
@@ -926,15 +941,50 @@ Tip
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1013,7 +1063,8 @@ Tip
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1022,8 +1073,69 @@ Tip
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1037,6 +1149,7 @@ Tip
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1199,44 +1312,54 @@ Tip
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1334,6 +1457,9 @@ Tip
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

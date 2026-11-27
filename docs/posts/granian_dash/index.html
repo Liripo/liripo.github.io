@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -119,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +146,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +176,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,15 +297,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -320,8 +331,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -374,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -387,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -400,29 +412,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li>安装 <a href="https://github.com/emmett-framework/granian">Granian</a></li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1"></a><span class="ex">pip</span> install granian</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="ex">pip</span> install granian</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="2" type="1">
 <li>Dash 示例代码</li>
 </ol>
 <div id="fa765bfd" class="cell" data-source-line-numbers="10" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-source-line-numbers="10" data-code-line-numbers="10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a><span class="im">import</span> dash</span>
-<span id="cb2-2"><a href="#cb2-2"></a><span class="im">from</span> dash <span class="im">import</span> html</span>
-<span id="cb2-3"><a href="#cb2-3"></a></span>
-<span id="cb2-4"><a href="#cb2-4"></a>app <span class="op">=</span> dash.Dash(<span class="va">__name__</span>)</span>
-<span id="cb2-5"><a href="#cb2-5"></a></span>
-<span id="cb2-6"><a href="#cb2-6"></a>app.layout <span class="op">=</span> html.Div([</span>
-<span id="cb2-7"><a href="#cb2-7"></a>    html.H1(<span class="st">"Dash 示例"</span>),</span>
-<span id="cb2-8"><a href="#cb2-8"></a>])</span>
-<span id="cb2-9"><a href="#cb2-9"></a></span>
-<span id="cb2-10"><a href="#cb2-10"></a>server <span class="op">=</span> app.server <span class="co"># Granian 通过这个 WSGI server 对象启动应用</span></span>
-<span id="cb2-11"><a href="#cb2-11"></a></span>
-<span id="cb2-12"><a href="#cb2-12"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">'__main__'</span>:</span>
-<span id="cb2-13"><a href="#cb2-13"></a>    app.run_server(debug<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-source-line-numbers="10" data-code-line-numbers="10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="im">import</span> dash</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="im">from</span> dash <span class="im">import</span> html</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>app <span class="op">=</span> dash.Dash(<span class="va">__name__</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>app.layout <span class="op">=</span> html.Div([</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>    html.H1(<span class="st">"Dash 示例"</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>server <span class="op">=</span> app.server <span class="co"># Granian 通过这个 WSGI server 对象启动应用</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">'__main__'</span>:</span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>    app.run_server(debug<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="3" type="1">
 <li>启动程序</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1"></a><span class="ex">granian</span> <span class="at">--interface</span> wsgi <span class="at">--workers</span> 4 app:server</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="ex">granian</span> <span class="at">--interface</span> wsgi <span class="at">--workers</span> 4 app:server</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -443,77 +455,77 @@ Tip
 <ol type="1">
 <li>查找主进程 pid</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1"></a><span class="fu">ps</span> axjf <span class="kw">|</span> <span class="fu">grep</span> granian</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1"></a><span class="bu">kill</span> <span class="at">-HUP</span> 1674</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">ps</span> axjf <span class="kw">|</span> <span class="fu">grep</span> granian</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="bu">kill</span> <span class="at">-HUP</span> 1674</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="granian-帮助文档" class="level3" data-number="2.1">
 <h3 data-number="2.1" class="anchored" data-anchor-id="granian-帮助文档"><span class="header-section-number">2.1</span> granian 帮助文档</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1"></a><span class="ex">使用方式:</span> granian <span class="pp">[</span><span class="ss">选项</span><span class="pp">]</span> APP</span>
-<span id="cb6-2"><a href="#cb6-2"></a></span>
-<span id="cb6-3"><a href="#cb6-3"></a>  <span class="ex">APP</span>  服务的应用目标。<span class="pp">[</span><span class="ss">必需</span><span class="pp">]</span></span>
-<span id="cb6-4"><a href="#cb6-4"></a></span>
-<span id="cb6-5"><a href="#cb6-5"></a><span class="ex">选项:</span></span>
-<span id="cb6-6"><a href="#cb6-6"></a>  <span class="ex">--host</span> TEXT                     绑定的主机地址  [环境变量: GRANIAN_HOST<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">127.0.0.1</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-7"><a href="#cb6-7"></a>  <span class="ex">--port</span> INTEGER                  绑定的端口。[环境变量: GRANIAN_PORT<span class="kw">;</span> <span class="ex">默认:</span> 8000]</span>
-<span id="cb6-8"><a href="#cb6-8"></a>  <span class="ex">--interface</span> [asgi<span class="kw">|</span><span class="ex">asginl</span><span class="kw">|</span><span class="ex">rsgi</span><span class="kw">|</span><span class="ex">wsgi]</span></span>
-<span id="cb6-9"><a href="#cb6-9"></a>                                  <span class="ex">应用接口类型</span>  [环境变量: GRANIAN_INTERFACE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">rsgi</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-10"><a href="#cb6-10"></a>  <span class="ex">--http</span> [auto<span class="kw">|</span><span class="ex">1</span><span class="kw">|</span><span class="ex">2]</span>               HTTP 版本  [环境变量: GRANIAN_HTTP<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">auto</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-11"><a href="#cb6-11"></a>  <span class="ex">--ws</span> / <span class="at">--no-ws</span>                  启用websocket处理  [环境变量: GRANIAN_WEBSOCKETS<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-12"><a href="#cb6-12"></a>  <span class="ex">--workers</span> INTEGER RANGE         工作进程数量  [环境变量: GRANIAN_WORKERS<span class="kw">;</span> <span class="ex">默认:</span> 1<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
-<span id="cb6-13"><a href="#cb6-13"></a>  <span class="ex">--threads</span> INTEGER RANGE         每个工作进程的线程数量  [环境变量: GRANIAN_THREADS<span class="kw">;</span> <span class="ex">默认:</span> 1<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
-<span id="cb6-14"><a href="#cb6-14"></a>  <span class="ex">--blocking-threads</span> INTEGER RANGE</span>
-<span id="cb6-15"><a href="#cb6-15"></a>                                  <span class="ex">每个工作进程的阻塞线程数量</span></span>
-<span id="cb6-16"><a href="#cb6-16"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_BLOCKING_THREADS<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
-<span id="cb6-17"><a href="#cb6-17"></a>  <span class="ex">--threading-mode</span> [runtime<span class="kw">|</span><span class="ex">workers]</span></span>
-<span id="cb6-18"><a href="#cb6-18"></a>                                  <span class="ex">使用的线程模式</span>  [环境变量: GRANIAN_THREADING_MODE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">workers</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-19"><a href="#cb6-19"></a>  <span class="ex">--loop</span> [auto<span class="kw">|</span><span class="ex">asyncio</span><span class="kw">|</span><span class="ex">uvloop]</span>    事件循环实现  [环境变量: GRANIAN_LOOP<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">auto</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-20"><a href="#cb6-20"></a>  <span class="ex">--opt</span> / <span class="at">--no-opt</span>                启用循环优化  [环境变量: GRANIAN_LOOP_OPT<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-21"><a href="#cb6-21"></a>  <span class="ex">--backlog</span> INTEGER RANGE         全局最大连接等待数  [环境变量: GRANIAN_BACKLOG<span class="kw">;</span> <span class="ex">默认:</span> 1024<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=128]</span>
-<span id="cb6-22"><a href="#cb6-22"></a>  <span class="ex">--backpressure</span> INTEGER RANGE    每个工作进程并发处理的最大请求数  [环境变量: GRANIAN_BACKPRESSURE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">backlog/workers</span><span class="kw">);</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
-<span id="cb6-23"><a href="#cb6-23"></a>  <span class="ex">--http1-buffer-size</span> INTEGER RANGE</span>
-<span id="cb6-24"><a href="#cb6-24"></a>                                  <span class="ex">设置HTTP/1连接的最大缓冲区大小</span>  [环境变量: GRANIAN_HTTP1_BUFFER_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 417792<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=8192]</span>
-<span id="cb6-25"><a href="#cb6-25"></a>  <span class="ex">--http1-keep-alive</span> / <span class="at">--no-http1-keep-alive</span></span>
-<span id="cb6-26"><a href="#cb6-26"></a>                                  <span class="ex">启用或禁用HTTP/1保持连接</span>  [环境变量: GRANIAN_HTTP1_KEEP_ALIVE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-27"><a href="#cb6-27"></a>  <span class="ex">--http1-pipeline-flush</span> / <span class="at">--no-http1-pipeline-flush</span></span>
-<span id="cb6-28"><a href="#cb6-28"></a>                                  <span class="ex">聚合HTTP/1刷新以更好地支持管线化响应（实验性）</span>  [环境变量: GRANIAN_HTTP1_PIPELINE_FLUSH<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-29"><a href="#cb6-29"></a>  <span class="ex">--http2-adaptive-window</span> / <span class="at">--no-http2-adaptive-window</span></span>
-<span id="cb6-30"><a href="#cb6-30"></a>                                  <span class="ex">设置是否对HTTP2使用自适应流控制</span>  [环境变量: GRANIAN_HTTP2_ADAPTIVE_WINDOW<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-31"><a href="#cb6-31"></a>  <span class="ex">--http2-initial-connection-window-size</span> INTEGER</span>
-<span id="cb6-32"><a href="#cb6-32"></a>                                  <span class="ex">设置HTTP2的最大连接级流控制</span>  [环境变量: GRANIAN_HTTP2_INITIAL_CONNECTION_WINDOW_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 1048576]</span>
-<span id="cb6-33"><a href="#cb6-33"></a>  <span class="ex">--http2-initial-stream-window-size</span> INTEGER</span>
-<span id="cb6-34"><a href="#cb6-34"></a>                                  <span class="ex">设置HTTP2流级流控制的</span><span class="kw">`</span><span class="ex">SETTINGS_INITIAL_WINDOW_SIZE</span><span class="kw">`</span>选项</span>
-<span id="cb6-35"><a href="#cb6-35"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_INITIAL_STREAM_WINDOW_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 1048576]</span>
-<span id="cb6-36"><a href="#cb6-36"></a>  <span class="ex">--http2-keep-alive-interval</span> INTEGER</span>
-<span id="cb6-37"><a href="#cb6-37"></a>                                  <span class="ex">设置应发送HTTP2</span> Ping帧以保持连接存活的间隔</span>
-<span id="cb6-38"><a href="#cb6-38"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_KEEP_ALIVE_INTERVAL]</span>
-<span id="cb6-39"><a href="#cb6-39"></a>  <span class="ex">--http2-keep-alive-timeout</span> INTEGER</span>
-<span id="cb6-40"><a href="#cb6-40"></a>                                  <span class="ex">设置接收HTTP2保持连接ping的确认的超时时间</span></span>
-<span id="cb6-41"><a href="#cb6-41"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_KEEP_ALIVE_TIMEOUT<span class="kw">;</span> <span class="ex">默认:</span> 20]</span>
-<span id="cb6-42"><a href="#cb6-42"></a>  <span class="ex">--http2-max-concurrent-streams</span> INTEGER</span>
-<span id="cb6-43"><a href="#cb6-43"></a>                                  <span class="ex">设置HTTP2连接的SETTINGS_MAX_CONCURRENT_STREAMS选项</span>  [环境变量: GRANIAN_HTTP2_MAX_CONCURRENT_STREAMS<span class="kw">;</span> <span class="ex">默认:</span> 200]</span>
-<span id="cb6-44"><a href="#cb6-44"></a>  <span class="ex">--http2-max-frame-size</span> INTEGER  设置HTTP2的最大帧大小  [环境变量: GRANIAN_HTTP2_MAX_FRAME_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 16384]</span>
-<span id="cb6-45"><a href="#cb6-45"></a>  <span class="ex">--http2-max-headers-size</span> INTEGER</span>
-<span id="cb6-46"><a href="#cb6-46"></a>                                  <span class="ex">设置接收的头帧的最大大小</span></span>
-<span id="cb6-47"><a href="#cb6-47"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_MAX_HEADERS_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 16777216]</span>
-<span id="cb6-48"><a href="#cb6-48"></a>  <span class="ex">--http2-max-send-buffer-size</span> INTEGER</span>
-<span id="cb6-49"><a href="#cb6-49"></a>                                  <span class="ex">设置每个HTTP/2流的最大写缓冲区大小</span>  [环境变量: GRANIAN_HTTP2_MAX_SEND_BUFFER_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 409600]</span>
-<span id="cb6-50"><a href="#cb6-50"></a>  <span class="ex">--log</span> / <span class="at">--no-log</span>                启用日志记录  [环境变量: GRANIAN_LOG_ENABLED<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-51"><a href="#cb6-51"></a>  <span class="ex">--log-level</span> [critical<span class="kw">|</span><span class="ex">error</span><span class="kw">|</span><span class="ex">warning</span><span class="kw">|</span><span class="ex">warn</span><span class="kw">|</span><span class="ex">info</span><span class="kw">|</span><span class="ex">debug]</span></span>
-<span id="cb6-52"><a href="#cb6-52"></a>                                  <span class="ex">日志级别</span>  [环境变量: GRANIAN_LOG_LEVEL<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">info</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-53"><a href="#cb6-53"></a>  <span class="ex">--log-config</span> FILE               日志配置文件<span class="er">(</span><span class="ex">json</span><span class="kw">)</span>  <span class="ex">[环境变量:</span> GRANIAN_LOG_CONFIG]</span>
-<span id="cb6-54"><a href="#cb6-54"></a>  <span class="ex">--access-log</span> / <span class="at">--no-access-log</span>  启用访问日志  [环境变量: GRANIAN_LOG_ACCESS_ENABLED<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-55"><a href="#cb6-55"></a>  <span class="ex">--access-log-fmt</span> TEXT           访问日志格式  [环境变量: GRANIAN_LOG_ACCESS_FMT]</span>
-<span id="cb6-56"><a href="#cb6-56"></a>  <span class="ex">--ssl-keyfile</span> FILE              SSL密钥文件  [环境变量: GRANIAN_SSL_KEYFILE]</span>
-<span id="cb6-57"><a href="#cb6-57"></a>  <span class="ex">--ssl-certificate</span> FILE          SSL证书文件  [环境变量: GRANIAN_SSL_CERTIFICATE]</span>
-<span id="cb6-58"><a href="#cb6-58"></a>  <span class="ex">--url-path-prefix</span> TEXT          应用挂载的URL路径前缀  [环境变量: GRANIAN_URL_PATH_PREFIX]</span>
-<span id="cb6-59"><a href="#cb6-59"></a>  <span class="ex">--respawn-failed-workers</span> / <span class="at">--no-respawn-failed-workers</span></span>
-<span id="cb6-60"><a href="#cb6-60"></a>                                  <span class="ex">启用意外退出的工作进程重生</span></span>
-<span id="cb6-61"><a href="#cb6-61"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_RESPAWN_FAILED_WORKERS<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-62"><a href="#cb6-62"></a>  <span class="ex">--respawn-interval</span> FLOAT        工作进程重生间隔秒数  [环境变量: GRANIAN_RESPAWN_INTERVAL<span class="kw">;</span> <span class="ex">默认:</span> 3.5]</span>
-<span id="cb6-63"><a href="#cb6-63"></a>  <span class="ex">--reload</span> / <span class="at">--no-reload</span>          启用应用文件更改的自动重载（需要granian<span class="pp">[</span><span class="ss">reload</span><span class="pp">]</span>额外配置）</span>
-<span id="cb6-64"><a href="#cb6-64"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_RELOAD<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
-<span id="cb6-65"><a href="#cb6-65"></a>  <span class="ex">--process-name</span> TEXT             设置进程的自定义名称（需要granian<span class="pp">[</span><span class="ss">pname</span><span class="pp">]</span>额外配置）  [环境变量: GRANIAN_PROCESS_NAME]</span>
-<span id="cb6-66"><a href="#cb6-66"></a>  <span class="ex">--version</span>                       显示版本并退出。</span>
-<span id="cb6-67"><a href="#cb6-67"></a>  <span class="ex">--help</span>                          显示这条帮助信息并退出。</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="ex">使用方式:</span> granian <span class="pp">[</span><span class="ss">选项</span><span class="pp">]</span> APP</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="ex">APP</span>  服务的应用目标。<span class="pp">[</span><span class="ss">必需</span><span class="pp">]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="ex">选项:</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="ex">--host</span> TEXT                     绑定的主机地址  [环境变量: GRANIAN_HOST<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">127.0.0.1</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>  <span class="ex">--port</span> INTEGER                  绑定的端口。[环境变量: GRANIAN_PORT<span class="kw">;</span> <span class="ex">默认:</span> 8000]</span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>  <span class="ex">--interface</span> [asgi<span class="kw">|</span><span class="ex">asginl</span><span class="kw">|</span><span class="ex">rsgi</span><span class="kw">|</span><span class="ex">wsgi]</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>                                  <span class="ex">应用接口类型</span>  [环境变量: GRANIAN_INTERFACE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">rsgi</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>  <span class="ex">--http</span> [auto<span class="kw">|</span><span class="ex">1</span><span class="kw">|</span><span class="ex">2]</span>               HTTP 版本  [环境变量: GRANIAN_HTTP<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">auto</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>  <span class="ex">--ws</span> / <span class="at">--no-ws</span>                  启用websocket处理  [环境变量: GRANIAN_WEBSOCKETS<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>  <span class="ex">--workers</span> INTEGER RANGE         工作进程数量  [环境变量: GRANIAN_WORKERS<span class="kw">;</span> <span class="ex">默认:</span> 1<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>  <span class="ex">--threads</span> INTEGER RANGE         每个工作进程的线程数量  [环境变量: GRANIAN_THREADS<span class="kw">;</span> <span class="ex">默认:</span> 1<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
+<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a>  <span class="ex">--blocking-threads</span> INTEGER RANGE</span>
+<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>                                  <span class="ex">每个工作进程的阻塞线程数量</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_BLOCKING_THREADS<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
+<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a>  <span class="ex">--threading-mode</span> [runtime<span class="kw">|</span><span class="ex">workers]</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a>                                  <span class="ex">使用的线程模式</span>  [环境变量: GRANIAN_THREADING_MODE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">workers</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a>  <span class="ex">--loop</span> [auto<span class="kw">|</span><span class="ex">asyncio</span><span class="kw">|</span><span class="ex">uvloop]</span>    事件循环实现  [环境变量: GRANIAN_LOOP<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">auto</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a>  <span class="ex">--opt</span> / <span class="at">--no-opt</span>                启用循环优化  [环境变量: GRANIAN_LOOP_OPT<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a>  <span class="ex">--backlog</span> INTEGER RANGE         全局最大连接等待数  [环境变量: GRANIAN_BACKLOG<span class="kw">;</span> <span class="ex">默认:</span> 1024<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=128]</span>
+<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a>  <span class="ex">--backpressure</span> INTEGER RANGE    每个工作进程并发处理的最大请求数  [环境变量: GRANIAN_BACKPRESSURE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">backlog/workers</span><span class="kw">);</span> <span class="ex">x</span><span class="op">&gt;</span>=1]</span>
+<span id="cb6-23"><a href="#cb6-23" aria-label="23"></a>  <span class="ex">--http1-buffer-size</span> INTEGER RANGE</span>
+<span id="cb6-24"><a href="#cb6-24" aria-label="24"></a>                                  <span class="ex">设置HTTP/1连接的最大缓冲区大小</span>  [环境变量: GRANIAN_HTTP1_BUFFER_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 417792<span class="kw">;</span> <span class="ex">x</span><span class="op">&gt;</span>=8192]</span>
+<span id="cb6-25"><a href="#cb6-25" aria-label="25"></a>  <span class="ex">--http1-keep-alive</span> / <span class="at">--no-http1-keep-alive</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-label="26"></a>                                  <span class="ex">启用或禁用HTTP/1保持连接</span>  [环境变量: GRANIAN_HTTP1_KEEP_ALIVE<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-label="27"></a>  <span class="ex">--http1-pipeline-flush</span> / <span class="at">--no-http1-pipeline-flush</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-label="28"></a>                                  <span class="ex">聚合HTTP/1刷新以更好地支持管线化响应（实验性）</span>  [环境变量: GRANIAN_HTTP1_PIPELINE_FLUSH<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-label="29"></a>  <span class="ex">--http2-adaptive-window</span> / <span class="at">--no-http2-adaptive-window</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-label="30"></a>                                  <span class="ex">设置是否对HTTP2使用自适应流控制</span>  [环境变量: GRANIAN_HTTP2_ADAPTIVE_WINDOW<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-label="31"></a>  <span class="ex">--http2-initial-connection-window-size</span> INTEGER</span>
+<span id="cb6-32"><a href="#cb6-32" aria-label="32"></a>                                  <span class="ex">设置HTTP2的最大连接级流控制</span>  [环境变量: GRANIAN_HTTP2_INITIAL_CONNECTION_WINDOW_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 1048576]</span>
+<span id="cb6-33"><a href="#cb6-33" aria-label="33"></a>  <span class="ex">--http2-initial-stream-window-size</span> INTEGER</span>
+<span id="cb6-34"><a href="#cb6-34" aria-label="34"></a>                                  <span class="ex">设置HTTP2流级流控制的</span><span class="kw">`</span><span class="ex">SETTINGS_INITIAL_WINDOW_SIZE</span><span class="kw">`</span>选项</span>
+<span id="cb6-35"><a href="#cb6-35" aria-label="35"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_INITIAL_STREAM_WINDOW_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 1048576]</span>
+<span id="cb6-36"><a href="#cb6-36" aria-label="36"></a>  <span class="ex">--http2-keep-alive-interval</span> INTEGER</span>
+<span id="cb6-37"><a href="#cb6-37" aria-label="37"></a>                                  <span class="ex">设置应发送HTTP2</span> Ping帧以保持连接存活的间隔</span>
+<span id="cb6-38"><a href="#cb6-38" aria-label="38"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_KEEP_ALIVE_INTERVAL]</span>
+<span id="cb6-39"><a href="#cb6-39" aria-label="39"></a>  <span class="ex">--http2-keep-alive-timeout</span> INTEGER</span>
+<span id="cb6-40"><a href="#cb6-40" aria-label="40"></a>                                  <span class="ex">设置接收HTTP2保持连接ping的确认的超时时间</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-label="41"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_KEEP_ALIVE_TIMEOUT<span class="kw">;</span> <span class="ex">默认:</span> 20]</span>
+<span id="cb6-42"><a href="#cb6-42" aria-label="42"></a>  <span class="ex">--http2-max-concurrent-streams</span> INTEGER</span>
+<span id="cb6-43"><a href="#cb6-43" aria-label="43"></a>                                  <span class="ex">设置HTTP2连接的SETTINGS_MAX_CONCURRENT_STREAMS选项</span>  [环境变量: GRANIAN_HTTP2_MAX_CONCURRENT_STREAMS<span class="kw">;</span> <span class="ex">默认:</span> 200]</span>
+<span id="cb6-44"><a href="#cb6-44" aria-label="44"></a>  <span class="ex">--http2-max-frame-size</span> INTEGER  设置HTTP2的最大帧大小  [环境变量: GRANIAN_HTTP2_MAX_FRAME_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 16384]</span>
+<span id="cb6-45"><a href="#cb6-45" aria-label="45"></a>  <span class="ex">--http2-max-headers-size</span> INTEGER</span>
+<span id="cb6-46"><a href="#cb6-46" aria-label="46"></a>                                  <span class="ex">设置接收的头帧的最大大小</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-label="47"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_HTTP2_MAX_HEADERS_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 16777216]</span>
+<span id="cb6-48"><a href="#cb6-48" aria-label="48"></a>  <span class="ex">--http2-max-send-buffer-size</span> INTEGER</span>
+<span id="cb6-49"><a href="#cb6-49" aria-label="49"></a>                                  <span class="ex">设置每个HTTP/2流的最大写缓冲区大小</span>  [环境变量: GRANIAN_HTTP2_MAX_SEND_BUFFER_SIZE<span class="kw">;</span> <span class="ex">默认:</span> 409600]</span>
+<span id="cb6-50"><a href="#cb6-50" aria-label="50"></a>  <span class="ex">--log</span> / <span class="at">--no-log</span>                启用日志记录  [环境变量: GRANIAN_LOG_ENABLED<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">启用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-label="51"></a>  <span class="ex">--log-level</span> [critical<span class="kw">|</span><span class="ex">error</span><span class="kw">|</span><span class="ex">warning</span><span class="kw">|</span><span class="ex">warn</span><span class="kw">|</span><span class="ex">info</span><span class="kw">|</span><span class="ex">debug]</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-label="52"></a>                                  <span class="ex">日志级别</span>  [环境变量: GRANIAN_LOG_LEVEL<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">info</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-label="53"></a>  <span class="ex">--log-config</span> FILE               日志配置文件<span class="er">(</span><span class="ex">json</span><span class="kw">)</span>  <span class="ex">[环境变量:</span> GRANIAN_LOG_CONFIG]</span>
+<span id="cb6-54"><a href="#cb6-54" aria-label="54"></a>  <span class="ex">--access-log</span> / <span class="at">--no-access-log</span>  启用访问日志  [环境变量: GRANIAN_LOG_ACCESS_ENABLED<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-label="55"></a>  <span class="ex">--access-log-fmt</span> TEXT           访问日志格式  [环境变量: GRANIAN_LOG_ACCESS_FMT]</span>
+<span id="cb6-56"><a href="#cb6-56" aria-label="56"></a>  <span class="ex">--ssl-keyfile</span> FILE              SSL密钥文件  [环境变量: GRANIAN_SSL_KEYFILE]</span>
+<span id="cb6-57"><a href="#cb6-57" aria-label="57"></a>  <span class="ex">--ssl-certificate</span> FILE          SSL证书文件  [环境变量: GRANIAN_SSL_CERTIFICATE]</span>
+<span id="cb6-58"><a href="#cb6-58" aria-label="58"></a>  <span class="ex">--url-path-prefix</span> TEXT          应用挂载的URL路径前缀  [环境变量: GRANIAN_URL_PATH_PREFIX]</span>
+<span id="cb6-59"><a href="#cb6-59" aria-label="59"></a>  <span class="ex">--respawn-failed-workers</span> / <span class="at">--no-respawn-failed-workers</span></span>
+<span id="cb6-60"><a href="#cb6-60" aria-label="60"></a>                                  <span class="ex">启用意外退出的工作进程重生</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-label="61"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_RESPAWN_FAILED_WORKERS<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-label="62"></a>  <span class="ex">--respawn-interval</span> FLOAT        工作进程重生间隔秒数  [环境变量: GRANIAN_RESPAWN_INTERVAL<span class="kw">;</span> <span class="ex">默认:</span> 3.5]</span>
+<span id="cb6-63"><a href="#cb6-63" aria-label="63"></a>  <span class="ex">--reload</span> / <span class="at">--no-reload</span>          启用应用文件更改的自动重载（需要granian<span class="pp">[</span><span class="ss">reload</span><span class="pp">]</span>额外配置）</span>
+<span id="cb6-64"><a href="#cb6-64" aria-label="64"></a>                                  <span class="ex">[环境变量:</span> GRANIAN_RELOAD<span class="kw">;</span> <span class="ex">默认:</span> <span class="er">(</span><span class="ex">禁用</span><span class="kw">)</span><span class="ex">]</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-label="65"></a>  <span class="ex">--process-name</span> TEXT             设置进程的自定义名称（需要granian<span class="pp">[</span><span class="ss">pname</span><span class="pp">]</span>额外配置）  [环境变量: GRANIAN_PROCESS_NAME]</span>
+<span id="cb6-66"><a href="#cb6-66" aria-label="66"></a>  <span class="ex">--version</span>                       显示版本并退出。</span>
+<span id="cb6-67"><a href="#cb6-67" aria-label="67"></a>  <span class="ex">--help</span>                          显示这条帮助信息并退出。</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
@@ -524,15 +536,50 @@ Tip
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -611,7 +658,8 @@ Tip
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -620,8 +668,69 @@ Tip
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -635,6 +744,7 @@ Tip
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -797,44 +907,54 @@ Tip
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -932,6 +1052,9 @@ Tip
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

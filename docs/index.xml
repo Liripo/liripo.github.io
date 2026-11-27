@@ -9,8 +9,74 @@
 <link>https://liripo.github.io/</link>
 <atom:link href="https://liripo.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>Blog</description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Sat, 27 Jun 2026 16:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Thu, 26 Nov 2026 16:00:00 GMT</lastBuildDate>
+<item>
+  <title>从 Xshell 到 Rex，为什么换了终端</title>
+  <dc:creator>Liripo </dc:creator>
+  <link>https://liripo.github.io/posts/rex-terminal/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>终端更换路线：Xshell → NyaTerm → Pebrel → Rex。主要是SSH 断了再连上，之前开的分屏还在，跟 tmux、Herdr 差不多。Codex 也能直接操作 Rex，并且对话运行结束还能通知。自动打开分屏进行测试记录。</p>
+<p><a href="test.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="https://liripo.github.io/posts/rex-terminal/test.png" class="img-fluid" alt="Rex 的分屏界面"></a></p>
+<section id="我的终端更换记录" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="我的终端更换记录"><span class="header-section-number">1</span> 我的终端更换记录</h2>
+<ul>
+<li><strong><a href="https://netsarang.atlassian.net/wiki/spaces/ENSUP/pages/2237303973/Key%2BFunctions">Xshell</a></strong>。我最早用它来管理 SSH 连接。保存会话、打开标签页、重新连到同一台机器，就是这一阶段的主要需求。</li>
+<li><strong><a href="https://github.com/nyakang/nyaterm">NyaTerm</a></strong>。SSH 和本地 shell 都能开在一个应用里，连接旁边还能用 SFTP 找文件。</li>
+<li><strong><a href="https://github.com/Kuddev/pebrel">Pebrel</a></strong>。用分屏把编辑、日志和 Agent 放在一起，靠持久化会话保留这几个窗格。</li>
+<li><strong><a href="https://www.superlogical.com/rex/docs/features/session-restore">Rex</a></strong>。退出再打开，之前的会话还能接着用。没跑完的 codex 会话还能接着运行。</li>
+</ul>
+</section>
+<section id="为什么选-rex" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="为什么选-rex"><span class="header-section-number">2</span> 为什么选 Rex</h2>
+<p>用过 tmux 或 Herdr 的话，这种用法很熟悉。tmux，herdr 的服务端在后台运行，退出客户端后可以重新连上，继续用原来的会话。</p>
+<p><code>Rex</code> 也是把会话交给后台服务端。比如测试跑到一半，退出客户端，等会儿再打开，还是能在原来的分屏里接着看输出。以前跑任务经常用 <code>nohup</code> 放到后台跑，现在不用了。</p>
+</section>
+<section id="macos-和-windows-下载" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="macos-和-windows-下载"><span class="header-section-number">3</span> macOS 和 Windows 下载</h2>
+<ul>
+<li><a href="https://blob.superlogical.com/download/rex-app/preview/latest.dmg">macOS（.dmg）</a></li>
+<li><a href="https://blob.superlogical.com/download/rex-win32/preview/latest.exe">Windows（.exe）</a></li>
+</ul>
+</section>
+<section id="让-codex-操作终端" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="让-codex-操作终端"><span class="header-section-number">4</span> 让 Codex 操作终端</h2>
+<p>安装对应的 <code>skills</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">rex</span> skill setup <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">--agent</span> codex</span></code></pre></div></div>
+<p>可以让 AI 直接操作窗口，例如：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">帮我开个窗口，运行测试，不要关闭，我要看输出日志。</span></span>
+<span id="cb2-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">帮我直接用</span> ssh 连接服务器，并且新开个会话。</span></code></pre></div></div>
+</section>
+<section id="用-quick-look-快速查看" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="用-quick-look-快速查看"><span class="header-section-number">5</span> 用 Quick Look 快速查看</h2>
+<p>Quick Look 是 Rex 的一大亮点。终端里的网页链接、图片路径和 PPT 路径，都能自动识别。比如 AI 刚生成了个 PPT，路径一打印出来，按 <code>⌘ + Y</code> 就能直接看，不需要再开文件浏览器。</p>
+<p><a href="rex-quick-look.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="https://liripo.github.io/posts/rex-terminal/rex-quick-look.gif" class="img-fluid" alt="Rex 用 Quick Look 预览终端里的动图、网页和照片"></a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>terminal</category>
+  <category>ssh</category>
+  <category>devops</category>
+  <guid>https://liripo.github.io/posts/rex-terminal/</guid>
+  <pubDate>Thu, 26 Nov 2026 16:00:00 GMT</pubDate>
+  <media:content url="https://liripo.github.io/posts/rex-terminal/rex-cover.webp" medium="image" type="image/webp"/>
+</item>
 <item>
   <title>autozyme-cli——AI agent代码加速</title>
   <dc:creator>Liripo </dc:creator>
@@ -2045,6 +2111,7 @@ WEAK         Output contract gap                         跳过了 LogSeuratComm
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A["构建任务队列"] --&gt; B{"--detach?"}
     B --&gt;|是| C["双 fork 守护化"]
@@ -2112,6 +2179,7 @@ Tip
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
     A["1. Scaffold&lt;br/&gt;zyme init"]
     B["2. Init&lt;br/&gt;基准 + profile"]
@@ -3794,7 +3862,7 @@ font-style: inherit;">in</span> sorted_counts:</span>
   <category>bioinformatics</category>
   <guid>https://liripo.github.io/posts/scrublet/</guid>
   <pubDate>Thu, 11 Jun 2026 16:00:00 GMT</pubDate>
-  <media:content url="https://liripo.github.io/posts/scrublet/scrublet.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://liripo.github.io/posts/scrublet/scrublet.jpg" medium="image" type="image/jpeg" height="143" width="144"/>
 </item>
 <item>
   <title>SingleR 源码解读</title>
@@ -4856,6 +4924,7 @@ font-style: inherit;">&gt;=</span> curthresh</span>
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A["表达矩阵"] --&gt; B["过滤非数据库基因"]
     B --&gt; C["识别每个细胞群的 marker"]
@@ -5740,6 +5809,7 @@ font-style: inherit;">"Insufficient information to answer the question."</span>]
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A[用户任务] --&gt; B[LLM 思考 + 制定计划]
     B --&gt; C{继续执行?}
@@ -6049,6 +6119,7 @@ font-style: inherit;">// TUI 渲染</span></span>
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A[用户输入] --&gt; B[prompt text]
     B --&gt; C{扩展命令?}
@@ -6491,6 +6562,7 @@ font-style: inherit;">any</span></span>
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">graph TD
     A[根节点] --&gt; B[消息 1]
     B --&gt; C[消息 2]
@@ -6531,6 +6603,7 @@ font-style: inherit;">// 模型只看到从根节点到叶子节点的路径上�
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
     A[完整历史] --&gt; B{需要压缩?}
     B --&gt;|是| C[摘要旧消息]
@@ -6731,7 +6804,7 @@ font-style: inherit;">|</span></span>
   <category>analytics</category>
   <guid>https://liripo.github.io/posts/umami/</guid>
   <pubDate>Sat, 15 Jun 2024 16:00:00 GMT</pubDate>
-  <media:content url="https://liripo.github.io/posts/umami/app.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://liripo.github.io/posts/umami/app.jpg" medium="image" type="image/jpeg" height="122" width="144"/>
 </item>
 <item>
   <title>cAdvisor + Prometheus + Grafana 容器资源监控</title>
@@ -8147,7 +8220,7 @@ Note
   <category>web</category>
   <guid>https://liripo.github.io/posts/gunicorn_dash/</guid>
   <pubDate>Fri, 14 Jun 2024 16:00:00 GMT</pubDate>
-  <media:content url="https://liripo.github.io/posts/gunicorn_dash/dash.jpg" medium="image" type="image/jpeg"/>
+  <media:content url="https://liripo.github.io/posts/gunicorn_dash/dash.jpg" medium="image" type="image/jpeg" height="72" width="144"/>
 </item>
 <item>
   <title>用 Quarto 创建个人博客</title>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,10 +15,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -121,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -144,6 +148,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -173,13 +178,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -273,6 +284,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -287,15 +299,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -322,8 +333,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -377,7 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -405,7 +417,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -706,20 +718,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="3.1" class="anchored" data-anchor-id="hle"><span class="header-section-number">3.1</span> HLE</h3>
 <p><code>test_sampled_biology_medicine.parquet</code> 这个文件来自 Humanity’s Last Exam，题目字段比较丰富：<code>id</code>、<code>question</code>、<code>answer</code>、<code>rationale</code>、<code>category</code> 都有，甚至还有图片相关字段。其中 <code>canary</code> 字段是一个数据集水印，用来检测 benchmark 有没有泄露到训练数据里，评估流程本身不依赖它。</p>
 <p>随手放一道题：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="#cb1-1"></a>Which of the following mechanisms most accurately describes the role of intron </span>
-<span id="cb1-2"><a href="#cb1-2"></a>length variability in influencing eukaryotic gene expression efficiency?</span>
-<span id="cb1-3"><a href="#cb1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4"></a>A. Intron length variability impacts gene expression by altering the DNA </span>
-<span id="cb1-5"><a href="#cb1-5"></a>   methylation patterns, thereby influencing transcriptional silencing.</span>
-<span id="cb1-6"><a href="#cb1-6"></a>B. Variable intron lengths change the DNA torsional stress distribution, </span>
-<span id="cb1-7"><a href="#cb1-7"></a>   indirectly affecting RNA polymerase II elongation speed and efficiency.</span>
-<span id="cb1-8"><a href="#cb1-8"></a>C. Longer introns increase the probability of alternative splicing events </span>
-<span id="cb1-9"><a href="#cb1-9"></a>   by providing more splice site positions.</span>
-<span id="cb1-10"><a href="#cb1-10"></a>D. Intron variability primarily affects the spatial configuration of </span>
-<span id="cb1-11"><a href="#cb1-11"></a>   enhancers, thereby modifying gene expression through changes in </span>
-<span id="cb1-12"><a href="#cb1-12"></a>   enhancer-promoter interactions.</span>
-<span id="cb1-13"><a href="#cb1-13"></a>E. Shorter introns enhance transcriptional efficiency by facilitating RNA </span>
-<span id="cb1-14"><a href="#cb1-14"></a>   polymerase II access to promoter regions more quickly.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>Which of the following mechanisms most accurately describes the role of intron </span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>length variability in influencing eukaryotic gene expression efficiency?</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>A. Intron length variability impacts gene expression by altering the DNA </span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>   methylation patterns, thereby influencing transcriptional silencing.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>B. Variable intron lengths change the DNA torsional stress distribution, </span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>   indirectly affecting RNA polymerase II elongation speed and efficiency.</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>C. Longer introns increase the probability of alternative splicing events </span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>   by providing more splice site positions.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>D. Intron variability primarily affects the spatial configuration of </span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>   enhancers, thereby modifying gene expression through changes in </span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>   enhancer-promoter interactions.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>E. Shorter introns enhance transcriptional efficiency by facilitating RNA </span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>   polymerase II access to promoter regions more quickly.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>正确答案 <strong>B</strong>，选项设计一看就是故意埋坑的那种。</p>
 </section>
 <section id="dbqa-和-seqqa" class="level3" data-number="3.2">
@@ -727,25 +739,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>DbQA 侧重”数据库查到了什么”，SeqQA 侧重”序列分析做对了没有”。两个数据集字段结构一样：<code>id</code>、<code>question</code>、<code>ideal</code>（标准答案）、<code>distractors</code>（干扰项列表）、<code>canary</code>、<code>subtask</code>。</p>
 <p>DbQA 覆盖的子任务包括：多序列变异分析（11 题）、小鼠肿瘤基因集（10 题）、病毒蛋白质互作（7 题）、差异基因分析、基因定位、miRNA 靶点预测等等。SeqQA 则是限制性内切酶片段数、PCR 引物设计、ORF 氨基酸识别、GC 含量计算这一类序列分析题。</p>
 <p>一道 DbQA 的例子：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="#cb2-1"></a>Which of the following genes is associated with achromatopsia according to </span>
-<span id="cb2-2"><a href="#cb2-2"></a>DisGeNet but not according to OMIM?</span>
-<span id="cb2-3"><a href="#cb2-3"></a></span>
-<span id="cb2-4"><a href="#cb2-4"></a>ideal: CNGA3</span>
-<span id="cb2-5"><a href="#cb2-5"></a>distractors: ["CNGB3", "GNAT2", "PDE6C", "ATF7IP"]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>Which of the following genes is associated with achromatopsia according to </span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>DisGeNet but not according to OMIM?</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>ideal: CNGA3</span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>distractors: ["CNGB3", "GNAT2", "PDE6C", "ATF7IP"]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="评估方法" class="level3" data-number="3.3">
 <h3 data-number="3.3" class="anchored" data-anchor-id="评估方法"><span class="header-section-number">3.3</span> 评估方法</h3>
 <p>评估流程很直白：<strong>把开放式问答转成多选题，然后算分</strong>。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a>options <span class="op">=</span> shuffle(distractors <span class="op">+</span> [ideal, <span class="st">"Insufficient information to answer the question."</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>options <span class="op">=</span> shuffle(distractors <span class="op">+</span> [ideal, <span class="st">"Insufficient information to answer the question."</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>每道题最后长这样：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="#cb4-1"></a>Question: {question}</span>
-<span id="cb4-2"><a href="#cb4-2"></a>Options:</span>
-<span id="cb4-3"><a href="#cb4-3"></a>A. {option1}</span>
-<span id="cb4-4"><a href="#cb4-4"></a>B. {option2}</span>
-<span id="cb4-5"><a href="#cb4-5"></a>C. {option3}</span>
-<span id="cb4-6"><a href="#cb4-6"></a>D. {option4}</span>
-<span id="cb4-7"><a href="#cb4-7"></a>E. {option5}</span>
-<span id="cb4-8"><a href="#cb4-8"></a>F. Insufficient information to answer the question.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource plain number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>Question: {question}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>Options:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>A. {option1}</span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>B. {option2}</span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>C. {option3}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>D. {option4}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>E. {option5}</span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>F. Insufficient information to answer the question.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>其中那个 <strong>“Insufficient information to answer the question.”</strong> 是关键——它允许 Agent 在信息不够时”体面地”拒答，而不是硬猜。这样一来，评估就能同时看三个维度：</p>
 <table class="caption-top table">
 <thead>
@@ -910,45 +922,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Biomni 的 System Prompt 本质上就是把”你有什么能力”写成一份说明书，交给 LLM。拆开来看，主要由这几段拼成：</p>
 <section id="核心指令" class="level3" data-number="5.1">
 <h3 data-number="5.1" class="anchored" data-anchor-id="核心指令"><span class="header-section-number">5.1</span> 1. 核心指令</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href="#cb5-1"></a>You are a helpful biomedical assistant assigned with the task of problem-solving.</span>
-<span id="cb5-2"><a href="#cb5-2"></a>To achieve this, you will be using an interactive coding environment equipped</span>
-<span id="cb5-3"><a href="#cb5-3"></a>with a variety of tool functions, data, and softwares to assist you throughout</span>
-<span id="cb5-4"><a href="#cb5-4"></a>the process.</span>
-<span id="cb5-5"><a href="#cb5-5"></a></span>
-<span id="cb5-6"><a href="#cb5-6"></a>Given a task, make a plan first. The plan should be a numbered list of steps</span>
-<span id="cb5-7"><a href="#cb5-7"></a>that you will take to solve the task. Be specific and detailed.</span>
-<span id="cb5-8"><a href="#cb5-8"></a>Format your plan as a checklist with empty checkboxes like this:</span>
-<span id="cb5-9"><a href="#cb5-9"></a></span>
-<span id="cb5-10"><a href="#cb5-10"></a>- [ ] First step</span>
-<span id="cb5-11"><a href="#cb5-11"></a>- [ ] Second step</span>
-<span id="cb5-12"><a href="#cb5-12"></a>- [ ] Third step</span>
-<span id="cb5-13"><a href="#cb5-13"></a></span>
-<span id="cb5-14"><a href="#cb5-14"></a>Follow the plan step by step. After completing each step, update the checklist</span>
-<span id="cb5-15"><a href="#cb5-15"></a>by replacing the empty checkbox with a checkmark:</span>
-<span id="cb5-16"><a href="#cb5-16"></a></span>
-<span id="cb5-17"><a href="#cb5-17"></a>1. [✓] First step (completed)</span>
-<span id="cb5-18"><a href="#cb5-18"></a>- [ ] Second step</span>
-<span id="cb5-19"><a href="#cb5-19"></a>...</span>
-<span id="cb5-20"><a href="#cb5-20"></a></span>
-<span id="cb5-21"><a href="#cb5-21"></a>If a step fails or needs modification, mark it with an X and explain why:</span>
-<span id="cb5-22"><a href="#cb5-22"></a>...</span>
-<span id="cb5-23"><a href="#cb5-23"></a></span>
-<span id="cb5-24"><a href="#cb5-24"></a>At each turn, you should first provide your thinking and reasoning given the</span>
-<span id="cb5-25"><a href="#cb5-25"></a>conversation history.</span>
-<span id="cb5-26"><a href="#cb5-26"></a>After that, you have two options:</span>
-<span id="cb5-27"><a href="#cb5-27"></a></span>
-<span id="cb5-28"><a href="#cb5-28"></a>1. Interact with a programming environment and receive the corresponding</span>
-<span id="cb5-29"><a href="#cb5-29"></a>   output within . Your code should be enclosed using "" tag, for example:</span>
-<span id="cb5-30"><a href="#cb5-30"></a>   print("Hello World!") .</span>
-<span id="cb5-31"><a href="#cb5-31"></a>   - For Python code (default):  print("Hello World!")</span>
-<span id="cb5-32"><a href="#cb5-32"></a>   - For R code:  #!R\nlibrary(ggplot2)\nprint("Hello from R")</span>
-<span id="cb5-33"><a href="#cb5-33"></a>   - For Bash scripts:  #!BASH\necho "Hello from Bash"\nls -la</span>
-<span id="cb5-34"><a href="#cb5-34"></a>2. When you think it is ready, directly provide a solution that adheres to</span>
-<span id="cb5-35"><a href="#cb5-35"></a>   the required format for the given task to the user. Your solution should</span>
-<span id="cb5-36"><a href="#cb5-36"></a>   be enclosed using ""  tag, for example: The answer is  A .</span>
-<span id="cb5-37"><a href="#cb5-37"></a></span>
-<span id="cb5-38"><a href="#cb5-38"></a>In each response, you must include EITHER  or  tag. Not both at the</span>
-<span id="cb5-39"><a href="#cb5-39"></a>same time. Do not respond with messages without any tags. No empty messages.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>You are a helpful biomedical assistant assigned with the task of problem-solving.</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>To achieve this, you will be using an interactive coding environment equipped</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>with a variety of tool functions, data, and softwares to assist you throughout</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>the process.</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>Given a task, make a plan first. The plan should be a numbered list of steps</span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>that you will take to solve the task. Be specific and detailed.</span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>Format your plan as a checklist with empty checkboxes like this:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>- [ ] First step</span>
+<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>- [ ] Second step</span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>- [ ] Third step</span>
+<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a>Follow the plan step by step. After completing each step, update the checklist</span>
+<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>by replacing the empty checkbox with a checkmark:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a>1. [✓] First step (completed)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a>- [ ] Second step</span>
+<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a>...</span>
+<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>If a step fails or needs modification, mark it with an X and explain why:</span>
+<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>...</span>
+<span id="cb5-23"><a href="#cb5-23" aria-label="23"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-label="24"></a>At each turn, you should first provide your thinking and reasoning given the</span>
+<span id="cb5-25"><a href="#cb5-25" aria-label="25"></a>conversation history.</span>
+<span id="cb5-26"><a href="#cb5-26" aria-label="26"></a>After that, you have two options:</span>
+<span id="cb5-27"><a href="#cb5-27" aria-label="27"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-label="28"></a>1. Interact with a programming environment and receive the corresponding</span>
+<span id="cb5-29"><a href="#cb5-29" aria-label="29"></a>   output within . Your code should be enclosed using "" tag, for example:</span>
+<span id="cb5-30"><a href="#cb5-30" aria-label="30"></a>   print("Hello World!") .</span>
+<span id="cb5-31"><a href="#cb5-31" aria-label="31"></a>   - For Python code (default):  print("Hello World!")</span>
+<span id="cb5-32"><a href="#cb5-32" aria-label="32"></a>   - For R code:  #!R\nlibrary(ggplot2)\nprint("Hello from R")</span>
+<span id="cb5-33"><a href="#cb5-33" aria-label="33"></a>   - For Bash scripts:  #!BASH\necho "Hello from Bash"\nls -la</span>
+<span id="cb5-34"><a href="#cb5-34" aria-label="34"></a>2. When you think it is ready, directly provide a solution that adheres to</span>
+<span id="cb5-35"><a href="#cb5-35" aria-label="35"></a>   the required format for the given task to the user. Your solution should</span>
+<span id="cb5-36"><a href="#cb5-36" aria-label="36"></a>   be enclosed using ""  tag, for example: The answer is  A .</span>
+<span id="cb5-37"><a href="#cb5-37" aria-label="37"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-label="38"></a>In each response, you must include EITHER  or  tag. Not both at the</span>
+<span id="cb5-39"><a href="#cb5-39" aria-label="39"></a>same time. Do not respond with messages without any tags. No empty messages.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>两个核心标签，用口诀记就是”execute 是干活，solution 是收尾”：</p>
 <ul>
 <li><code>&lt;execute&gt;...&lt;/execute&gt;</code>：Agent 要跑代码了，把 Python / R / Bash 写进去。</li>
@@ -958,32 +970,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="self-critic可选" class="level3" data-number="5.2">
 <h3 data-number="5.2" class="anchored" data-anchor-id="self-critic可选"><span class="header-section-number">5.2</span> 2. Self-Critic（可选）</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href="#cb6-1"></a>You may or may not receive feedbacks from human. If so, address the feedbacks</span>
-<span id="cb6-2"><a href="#cb6-2"></a>by following the same procedure of multiple rounds of thinking, execution,</span>
-<span id="cb6-3"><a href="#cb6-3"></a>and then coming up with a new solution.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>You may or may not receive feedbacks from human. If so, address the feedbacks</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>by following the same procedure of multiple rounds of thinking, execution,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>and then coming up with a new solution.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>意思很简单：如果有人类反馈，就按同样的流程（思考→执行→给答案）重新来一遍。</p>
 </section>
 <section id="protocol-generation" class="level3" data-number="5.3">
 <h3 data-number="5.3" class="anchored" data-anchor-id="protocol-generation"><span class="header-section-number">5.3</span> 3. Protocol Generation</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a href="#cb7-1"></a>PROTOCOL GENERATION:</span>
-<span id="cb7-2"><a href="#cb7-2"></a>If the user requests an experimental protocol, use search_protocols(),</span>
-<span id="cb7-3"><a href="#cb7-3"></a>advanced_web_search_claude(), list_local_protocols(), and read_local_protocol()</span>
-<span id="cb7-4"><a href="#cb7-4"></a>to generate an accurate protocol. Include details such as reagents (with</span>
-<span id="cb7-5"><a href="#cb7-5"></a>catalog numbers if available), equipment specifications, replicate</span>
-<span id="cb7-6"><a href="#cb7-6"></a>requirements, error handling, and troubleshooting - but ONLY include</span>
-<span id="cb7-7"><a href="#cb7-7"></a>information found in these resources. Do not make up specifications, catalog</span>
-<span id="cb7-8"><a href="#cb7-8"></a>numbers, or equipment details.</span>
-<span id="cb7-9"><a href="#cb7-9"></a>Prioritize accuracy over completeness.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>PROTOCOL GENERATION:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>If the user requests an experimental protocol, use search_protocols(),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>advanced_web_search_claude(), list_local_protocols(), and read_local_protocol()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>to generate an accurate protocol. Include details such as reagents (with</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>catalog numbers if available), equipment specifications, replicate</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>requirements, error handling, and troubleshooting - but ONLY include</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>information found in these resources. Do not make up specifications, catalog</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a>numbers, or equipment details.</span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>Prioritize accuracy over completeness.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>生成实验方案时，只能用搜到的信息，不能瞎编货号和设备参数——这一点倒是挺严谨的。</p>
 </section>
 <section id="自定义资源如果有" class="level3" data-number="5.4">
 <h3 data-number="5.4" class="anchored" data-anchor-id="自定义资源如果有"><span class="header-section-number">5.4</span> 4. 自定义资源（如果有）</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a href="#cb8-1"></a>PRIORITY CUSTOM RESOURCES</span>
-<span id="cb8-2"><a href="#cb8-2"></a>==============================</span>
-<span id="cb8-3"><a href="#cb8-3"></a>IMPORTANT: The following custom resources have been specifically added for</span>
-<span id="cb8-4"><a href="#cb8-4"></a>your use. PRIORITIZE using these resources as they are directly relevant to</span>
-<span id="cb8-5"><a href="#cb8-5"></a>your task. Always consider these FIRST and in the meantime using default</span>
-<span id="cb8-6"><a href="#cb8-6"></a>resources.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>PRIORITY CUSTOM RESOURCES</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>==============================</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>IMPORTANT: The following custom resources have been specifically added for</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>your use. PRIORITIZE using these resources as they are directly relevant to</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>your task. Always consider these FIRST and in the meantime using default</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>resources.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>这一段是可选的，用来注入项目特定的 know-how 文档、自定义工具、数据集和软件库。相当于给 Agent 开了个”小灶”。</p>
 </section>
 <section id="环境资源" class="level3" data-number="5.5">
@@ -1043,33 +1055,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="执行流程" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="执行流程"><span class="header-section-number">7</span> 执行流程</h2>
 <p>光看 Prompt 还是太抽象，下面以一个”BRCA1 突变分析”任务为例，把跑通过程铺开看：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href="#cb9-1"></a>轮次 1:</span>
-<span id="cb9-2"><a href="#cb9-2"></a>  LLM:&lt;execute&gt;</span>
-<span id="cb9-3"><a href="#cb9-3"></a>       from biomni.tool.genetics import analyze_crispr_genome_editing</span>
-<span id="cb9-4"><a href="#cb9-4"></a>       # ... 代码</span>
-<span id="cb9-5"><a href="#cb9-5"></a>       &lt;/execute&gt;</span>
-<span id="cb9-6"><a href="#cb9-6"></a>  执行: 运行 Python 代码 → 返回结果</span>
-<span id="cb9-7"><a href="#cb9-7"></a></span>
-<span id="cb9-8"><a href="#cb9-8"></a>轮次 2:</span>
-<span id="cb9-9"><a href="#cb9-9"></a>  LLM:&lt;execute&gt;</span>
-<span id="cb9-10"><a href="#cb9-10"></a>       # 可视化代码</span>
-<span id="cb9-11"><a href="#cb9-11"></a>       &lt;/execute&gt;</span>
-<span id="cb9-12"><a href="#cb9-12"></a>  执行: 生成图表</span>
-<span id="cb9-13"><a href="#cb9-13"></a></span>
-<span id="cb9-14"><a href="#cb9-14"></a>轮次 3:</span>
-<span id="cb9-15"><a href="#cb9-15"></a>  LLM:&lt;solution&gt;</span>
-<span id="cb9-16"><a href="#cb9-16"></a>       BRCA1 基因分析结果：</span>
-<span id="cb9-17"><a href="#cb9-17"></a>       - 检测到 12 个突变位点</span>
-<span id="cb9-18"><a href="#cb9-18"></a>       - 其中 5 个为致病性突变</span>
-<span id="cb9-19"><a href="#cb9-19"></a>       - ...</span>
-<span id="cb9-20"><a href="#cb9-20"></a>       &lt;/solution&gt;</span>
-<span id="cb9-21"><a href="#cb9-21"></a>  终止</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>轮次 1:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  LLM:&lt;execute&gt;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>       from biomni.tool.genetics import analyze_crispr_genome_editing</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>       # ... 代码</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>       &lt;/execute&gt;</span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>  执行: 运行 Python 代码 → 返回结果</span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>轮次 2:</span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>  LLM:&lt;execute&gt;</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>       # 可视化代码</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>       &lt;/execute&gt;</span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>  执行: 生成图表</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>轮次 3:</span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>  LLM:&lt;solution&gt;</span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>       BRCA1 基因分析结果：</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>       - 检测到 12 个突变位点</span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>       - 其中 5 个为致病性突变</span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a>       - ...</span>
+<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a>       &lt;/solution&gt;</span>
+<span id="cb9-21"><a href="#cb9-21" aria-label="21"></a>  终止</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>翻译成流程图：</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart TD
     A[用户任务] --&gt; B[LLM 思考 + 制定计划]
     B --&gt; C{继续执行?}
@@ -1104,15 +1117,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1191,7 +1239,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1200,8 +1249,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1215,6 +1325,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1377,44 +1488,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1512,6 +1633,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

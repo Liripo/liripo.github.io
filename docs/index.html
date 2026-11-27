@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c1afb647e6504aed1ecd096a1ed45b6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,17 +102,11 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="6aca168c-471e-41f9-9977-ac136a20c1c1"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -140,7 +138,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Liripo" href="index.xml" data-external="1"></head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -163,6 +161,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -192,13 +191,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -292,6 +297,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -306,15 +312,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Liripo</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -341,8 +346,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -352,9 +358,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(15)</span></div><div class="category" data-category="YW5hbHl0aWNz">analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmlvaW5mb3JtYXRpY3M=">bioinformatics <span class="quarto-category-count">(9)</span></div><div class="category" data-category="ZGV2b3Bz">devops <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZG9ja2Vy">docker <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="cXVhcnRv">quarto <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2luZ2xlLWNlbGw=">single-cell <span class="quarto-category-count">(7)</span></div><div class="category" data-category="dHlwZXNjcmlwdA==">typescript <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2Vi">web <span class="quarto-category-count">(3)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(16)</span></div><div class="category" data-category="YW5hbHl0aWNz">analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmlvaW5mb3JtYXRpY3M=">bioinformatics <span class="quarto-category-count">(9)</span></div><div class="category" data-category="ZGV2b3Bz">devops <span class="quarto-category-count">(3)</span></div><div class="category" data-category="ZG9ja2Vy">docker <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="cXVhcnRv">quarto <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2luZ2xlLWNlbGw=">single-cell <span class="quarto-category-count">(7)</span></div><div class="category" data-category="c3No">ssh <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGVybWluYWw=">terminal <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHlwZXNjcmlwdA==">typescript <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2Vi">web <span class="quarto-category-count">(3)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -407,18 +413,50 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cHl0aG9uJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1782576000000" data-listing-file-modified-sort="1782733487304" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3355">
-<div class="thumbnail"><a href="./posts/autozyme-cli/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="dGVybWluYWwlMkNzc2glMkNkZXZvcHM=" data-listing-date-sort="1795708800000" data-listing-file-modified-sort="1795773810053" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="77">
+<div class="thumbnail"><a href="./posts/rex-terminal/index.html" class="no-external-icon">
+
+<img loading="lazy" src="./posts/rex-terminal/rex-cover.webp" class="thumbnail-image" alt="Superlogical 官方展示的 Rex 界面">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/rex-terminal/index.html" class="no-external-icon">从 Xshell 到 Rex，为什么换了终端</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dGVybWluYWw='); return false;">terminal</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c3No'); return false;">ssh</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZGV2b3Bz'); return false;">devops</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/rex-terminal/index.html" class="no-external-icon">
+<div class="listing-date">
+Nov 27, 2026
+</div>
+<div class="listing-author">
+Liripo
+</div>
+<div class="listing-reading-time">1 min</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="cHl0aG9uJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1782576000000" data-listing-file-modified-sort="1795764213694" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3355">
+<div class="thumbnail"><a href="./posts/autozyme-cli/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/autozyme-cli/autozyme-cli.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/autozyme-cli/index.html" class="no-external">autozyme-cli——AI agent代码加速</a>
+<a href="./posts/autozyme-cli/index.html" class="no-external-icon">autozyme-cli——AI agent代码加速</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/autozyme-cli/index.html" class="no-external">AI Agent 驱动的科学计算优化框架</a>
+<a href="./posts/autozyme-cli/index.html" class="no-external-icon">AI Agent 驱动的科学计算优化框架</a>
 </div>
 <div class="listing-categories">
 
@@ -429,7 +467,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/autozyme-cli/index.html" class="no-external">
+<a href="./posts/autozyme-cli/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 28, 2026
 </div>
@@ -440,18 +478,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="cHl0aG9uJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1781539200000" data-listing-file-modified-sort="1781659515060" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1437">
-<div class="thumbnail"><a href="./posts/fastq-parallel/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="cHl0aG9uJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1781539200000" data-listing-file-modified-sort="1795764213696" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1437">
+<div class="thumbnail"><a href="./posts/fastq-parallel/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/fastq-parallel/fastq-parallel.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/fastq-parallel/index.html" class="no-external">用 cutadapt 框架并行处理 FASTQ</a>
+<a href="./posts/fastq-parallel/index.html" class="no-external-icon">用 cutadapt 框架并行处理 FASTQ</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/fastq-parallel/index.html" class="no-external">复用 cutadapt 实现自定义多进程 FASTQ 处理，以 barcode 校正为例</a>
+<a href="./posts/fastq-parallel/index.html" class="no-external-icon">复用 cutadapt 实现自定义多进程 FASTQ 处理，以 barcode 校正为例</a>
 </div>
 <div class="listing-categories">
 
@@ -462,7 +500,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/fastq-parallel/index.html" class="no-external">
+<a href="./posts/fastq-parallel/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 16, 2026
 </div>
@@ -473,18 +511,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1781539200000" data-listing-file-modified-sort="1781591724217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1412">
-<div class="thumbnail"><a href="./posts/seeksoultools/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1781539200000" data-listing-file-modified-sort="1795764213706" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1412">
+<div class="thumbnail"><a href="./posts/seeksoultools/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/seeksoultools/seeksoultools.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/seeksoultools/index.html" class="no-external">SeekSoulTools 1.3.0 源码解读</a>
+<a href="./posts/seeksoultools/index.html" class="no-external-icon">SeekSoulTools 1.3.0 源码解读</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/seeksoultools/index.html" class="no-external">寻因单细胞分析管线的 scRNA 与 V(D)J 流程</a>
+<a href="./posts/seeksoultools/index.html" class="no-external-icon">寻因单细胞分析管线的 scRNA 与 V(D)J 流程</a>
 </div>
 <div class="listing-categories">
 
@@ -497,7 +535,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/seeksoultools/index.html" class="no-external">
+<a href="./posts/seeksoultools/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 16, 2026
 </div>
@@ -508,19 +546,16 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1781193600000" data-listing-file-modified-sort="1781247610108" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="3">
-<div class="thumbnail"><a href="./posts/scrublet/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1781193600000" data-listing-file-modified-sort="1795764213703" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="3">
+<div class="thumbnail"><a href="./posts/scrublet/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/scrublet/scrublet.jpg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/scrublet/index.html" class="no-external">scrublet 识别双细胞源码解读</a>
+<a href="./posts/scrublet/index.html" class="no-external-icon">scrublet 识别双细胞源码解读</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/scrublet/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('c2luZ2xlLWNlbGw='); return false;">single-cell</div>
@@ -532,7 +567,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/scrublet/index.html" class="no-external">
+<a href="./posts/scrublet/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 12, 2026
 </div>
@@ -543,19 +578,16 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1781107200000" data-listing-file-modified-sort="1781235190408" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="800">
-<div class="thumbnail"><a href="./posts/singleR/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1781107200000" data-listing-file-modified-sort="1795764213709" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="800">
+<div class="thumbnail"><a href="./posts/singleR/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/singleR/avatar.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/singleR/index.html" class="no-external">SingleR 源码解读</a>
+<a href="./posts/singleR/index.html" class="no-external-icon">SingleR 源码解读</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/singleR/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('c2luZ2xlLWNlbGw='); return false;">single-cell</div>
@@ -567,7 +599,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/singleR/index.html" class="no-external">
+<a href="./posts/singleR/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 11, 2026
 </div>
@@ -578,19 +610,16 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780848000000" data-listing-file-modified-sort="1780910960209" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="3">
-<div class="thumbnail"><a href="./posts/scDblfinder/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780848000000" data-listing-file-modified-sort="1795764213699" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="3">
+<div class="thumbnail"><a href="./posts/scDblfinder/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/scDblfinder/sticker.svg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/scDblfinder/index.html" class="no-external">scDblFinder 识别双胞源码解读</a>
+<a href="./posts/scDblfinder/index.html" class="no-external-icon">scDblFinder 识别双胞源码解读</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/scDblfinder/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('c2luZ2xlLWNlbGw='); return false;">single-cell</div>
@@ -602,7 +631,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/scDblfinder/index.html" class="no-external">
+<a href="./posts/scDblfinder/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 8, 2026
 </div>
@@ -613,19 +642,16 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780848000000" data-listing-file-modified-sort="1781333635279" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="2">
-<div class="thumbnail"><a href="./posts/spatial-compare/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780848000000" data-listing-file-modified-sort="1795764213710" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="2">
+<div class="thumbnail"><a href="./posts/spatial-compare/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/spatial-compare/cover.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/spatial-compare/index.html" class="no-external">系统地比较 11 种空间转录组方法</a>
+<a href="./posts/spatial-compare/index.html" class="no-external-icon">系统地比较 11 种空间转录组方法</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/spatial-compare/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('c2luZ2xlLWNlbGw='); return false;">single-cell</div>
@@ -637,7 +663,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/spatial-compare/index.html" class="no-external">
+<a href="./posts/spatial-compare/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 8, 2026
 </div>
@@ -648,18 +674,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780502400000" data-listing-file-modified-sort="1781333641078" data-listing-date-modified-sort="1780502400000" data-listing-reading-time-sort="4" data-listing-word-count-sort="655">
-<div class="thumbnail"><a href="./posts/cellchat/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="c2luZ2xlLWNlbGwlMkNSJTJDYmlvaW5mb3JtYXRpY3M=" data-listing-date-sort="1780502400000" data-listing-file-modified-sort="1795764213695" data-listing-date-modified-sort="1780502400000" data-listing-reading-time-sort="4" data-listing-word-count-sort="655">
+<div class="thumbnail"><a href="./posts/cellchat/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/cellchat/CellChat_Logo.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/cellchat/index.html" class="no-external">CellChat 源码解读</a>
+<a href="./posts/cellchat/index.html" class="no-external-icon">CellChat 源码解读</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/cellchat/index.html" class="no-external">从配体-受体数据库到细胞间通讯推断的完整管线</a>
+<a href="./posts/cellchat/index.html" class="no-external-icon">从配体-受体数据库到细胞间通讯推断的完整管线</a>
 </div>
 <div class="listing-categories">
 
@@ -672,7 +698,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/cellchat/index.html" class="no-external">
+<a href="./posts/cellchat/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 4, 2026
 </div>
@@ -683,18 +709,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1780243200000" data-listing-file-modified-sort="1781333634179" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1691">
-<div class="thumbnail"><a href="./posts/biomni/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="c2luZ2xlLWNlbGwlMkNweXRob24lMkNiaW9pbmZvcm1hdGljcw==" data-listing-date-sort="1780243200000" data-listing-file-modified-sort="1795764213695" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1691">
+<div class="thumbnail"><a href="./posts/biomni/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/biomni/biomni.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/biomni/index.html" class="no-external">Biomni 源码解读</a>
+<a href="./posts/biomni/index.html" class="no-external-icon">Biomni 源码解读</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/biomni/index.html" class="no-external">面向生物医学任务的 Agent 环境、数据湖、Benchmark 和工具选择机制</a>
+<a href="./posts/biomni/index.html" class="no-external-icon">面向生物医学任务的 Agent 环境、数据湖、Benchmark 和工具选择机制</a>
 </div>
 <div class="listing-categories">
 
@@ -707,7 +733,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/biomni/index.html" class="no-external">
+<a href="./posts/biomni/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 1, 2026
 </div>
@@ -718,18 +744,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="dHlwZXNjcmlwdCUyQ2Rldm9wcw==" data-listing-date-sort="1779984000000" data-listing-file-modified-sort="1781333634597" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="816">
-<div class="thumbnail"><a href="./posts/pi-agent/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="dHlwZXNjcmlwdCUyQ2Rldm9wcw==" data-listing-date-sort="1779984000000" data-listing-file-modified-sort="1795764213697" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="816">
+<div class="thumbnail"><a href="./posts/pi-agent/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/pi-agent/pi-agent.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/pi-agent/index.html" class="no-external">pi-agent 源码解读</a>
+<a href="./posts/pi-agent/index.html" class="no-external-icon">pi-agent 源码解读</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/pi-agent/index.html" class="no-external">一个极简终端编程代理的核心循环、工具系统和扩展机制</a>
+<a href="./posts/pi-agent/index.html" class="no-external-icon">一个极简终端编程代理的核心循环、工具系统和扩展机制</a>
 </div>
 <div class="listing-categories">
 
@@ -740,7 +766,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/pi-agent/index.html" class="no-external">
+<a href="./posts/pi-agent/index.html" class="no-external-icon">
 <div class="listing-date">
 May 29, 2026
 </div>
@@ -751,18 +777,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="d2ViJTJDYW5hbHl0aWNz" data-listing-date-sort="1718467200000" data-listing-file-modified-sort="1781333635503" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="63">
-<div class="thumbnail"><a href="./posts/umami/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="d2ViJTJDYW5hbHl0aWNz" data-listing-date-sort="1718467200000" data-listing-file-modified-sort="1795764213775" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="63">
+<div class="thumbnail"><a href="./posts/umami/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/umami/app.jpg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/umami/index.html" class="no-external">用 Umami 分析网站访客</a>
+<a href="./posts/umami/index.html" class="no-external-icon">用 Umami 分析网站访客</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/umami/index.html" class="no-external">给 Quarto 博客接入一个轻量、隐私友好的访问统计</a>
+<a href="./posts/umami/index.html" class="no-external-icon">给 Quarto 博客接入一个轻量、隐私友好的访问统计</a>
 </div>
 <div class="listing-categories">
 
@@ -773,7 +799,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/umami/index.html" class="no-external">
+<a href="./posts/umami/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 16, 2024
 </div>
@@ -784,18 +810,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="ZGV2b3BzJTJDZG9ja2Vy" data-listing-date-sort="1718467200000" data-listing-file-modified-sort="1781333636034" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="215">
-<div class="thumbnail"><a href="./posts/容器资源监控/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="ZGV2b3BzJTJDZG9ja2Vy" data-listing-date-sort="1718467200000" data-listing-file-modified-sort="1795764213776" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="215">
+<div class="thumbnail"><a href="./posts/容器资源监控/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/容器资源监控/cadvisor.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/容器资源监控/index.html" class="no-external">cAdvisor + Prometheus + Grafana 容器资源监控</a>
+<a href="./posts/容器资源监控/index.html" class="no-external-icon">cAdvisor + Prometheus + Grafana 容器资源监控</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/容器资源监控/index.html" class="no-external">用一套轻量监控链路观察 Docker 容器资源消耗</a>
+<a href="./posts/容器资源监控/index.html" class="no-external-icon">用一套轻量监控链路观察 Docker 容器资源消耗</a>
 </div>
 <div class="listing-categories">
 
@@ -806,7 +832,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/容器资源监控/index.html" class="no-external">
+<a href="./posts/容器资源监控/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 16, 2024
 </div>
@@ -817,18 +843,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="cHl0aG9uJTJDd2Vi" data-listing-date-sort="1718380800000" data-listing-file-modified-sort="1781333641570" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1441">
-<div class="thumbnail"><a href="./posts/granian_dash/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="cHl0aG9uJTJDd2Vi" data-listing-date-sort="1718380800000" data-listing-file-modified-sort="1795764213696" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1441">
+<div class="thumbnail"><a href="./posts/granian_dash/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/granian_dash/granian.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/granian_dash/index.html" class="no-external">用 Granian 部署 Dash 生产环境</a>
+<a href="./posts/granian_dash/index.html" class="no-external-icon">用 Granian 部署 Dash 生产环境</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/granian_dash/index.html" class="no-external">用 WSGI 接口运行 Dash，并通过 HUP 信号平滑重启</a>
+<a href="./posts/granian_dash/index.html" class="no-external-icon">用 WSGI 接口运行 Dash，并通过 HUP 信号平滑重启</a>
 </div>
 <div class="listing-categories">
 
@@ -839,7 +865,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/granian_dash/index.html" class="no-external">
+<a href="./posts/granian_dash/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 15, 2024
 </div>
@@ -850,18 +876,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="cHl0aG9uJTJDd2Vi" data-listing-date-sort="1718380800000" data-listing-file-modified-sort="1781333642153" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="213">
-<div class="thumbnail"><a href="./posts/gunicorn_dash/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="cHl0aG9uJTJDd2Vi" data-listing-date-sort="1718380800000" data-listing-file-modified-sort="1795764213696" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="213">
+<div class="thumbnail"><a href="./posts/gunicorn_dash/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/gunicorn_dash/dash.jpg" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/gunicorn_dash/index.html" class="no-external">用 Gunicorn 部署 Dash 生产环境</a>
+<a href="./posts/gunicorn_dash/index.html" class="no-external-icon">用 Gunicorn 部署 Dash 生产环境</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/gunicorn_dash/index.html" class="no-external">Dash 应用的多进程启动、配置文件和常用信号</a>
+<a href="./posts/gunicorn_dash/index.html" class="no-external-icon">Dash 应用的多进程启动、配置文件和常用信号</a>
 </div>
 <div class="listing-categories">
 
@@ -872,7 +898,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/gunicorn_dash/index.html" class="no-external">
+<a href="./posts/gunicorn_dash/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 15, 2024
 </div>
@@ -883,18 +909,18 @@ Liripo
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="cXVhcnRv" data-listing-date-sort="1704124800000" data-listing-file-modified-sort="1781333642578" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="102">
-<div class="thumbnail"><a href="./posts/quarto_blog/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="cXVhcnRv" data-listing-date-sort="1704124800000" data-listing-file-modified-sort="1795764213698" data-listing-date-modified-sort="1780243200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="102">
+<div class="thumbnail"><a href="./posts/quarto_blog/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/quarto_blog/quarto.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/quarto_blog/index.html" class="no-external">用 Quarto 创建个人博客</a>
+<a href="./posts/quarto_blog/index.html" class="no-external-icon">用 Quarto 创建个人博客</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/quarto_blog/index.html" class="no-external">从安装、初始化到 GitHub Pages 发布的最小路径</a>
+<a href="./posts/quarto_blog/index.html" class="no-external-icon">从安装、初始化到 GitHub Pages 发布的最小路径</a>
 </div>
 <div class="listing-categories">
 
@@ -903,7 +929,7 @@ Liripo
 </div>
 </div>
 <div class="metadata">
-<a href="./posts/quarto_blog/index.html" class="no-external">
+<a href="./posts/quarto_blog/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 2, 2024
 </div>
@@ -921,15 +947,50 @@ Liripo
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1008,7 +1069,8 @@ Liripo
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1017,8 +1079,69 @@ Liripo
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1032,6 +1155,7 @@ Liripo
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1194,44 +1318,54 @@ Liripo
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1329,6 +1463,9 @@ Liripo
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
